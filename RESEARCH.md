@@ -16,6 +16,20 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-11-30-e · Nick's comment export before the pull; his three 11-03 comments are still open; JN push held
+commit: b4581da+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+**Did/Found:**
+- Aditya ran the console exporter on Firefox (17 threads, 146 tracked changes by Nick; 11-02: 14 and 132). Saved as `paper/_overleaf_exports/Closedloop_edit_review_2026-11-30_before-pull.md` (gitignored).
+- Overleaf matches GitHub 38ac9f4: all 30 tracked-change lines in the export equal the 38ac9f4 lines. Nick's results.tex items sit on lines 12-70; JN 5891c87 touches lines 65-263 of 38ac9f4 and none of his lines (nearest gap 4). Push of 5891c87 started, then stopped by Aditya: "wait and read his comments first he added some on 3rd nov".
+- New since 11-02 (all 11-04 UTC, the evening of 11-03 in the US), none answered or logged before:
+  - C15, Fig 2 caption A (results 59): two grey shadings plus grey traces "aren't working"; fit window as a bracket or removed; error bars ±1 SEM, not SD; which traces have them; stretch the traces vertically. `trace_overlay.m:39-47`: ±1 SD bands only on the lowest and highest drawn amplitude (0 and 1.43 mW); fit window is a grey patch, `TO_FITWIN = false` drops it. SD on single-session traces is the root CLAUDE.md figure rule, so SEM is Aditya's call.
+  - C16, results 69 ("even though single-trial responses varied", pointing at 2B): 2B shows mean ± SEM per amplitude, so nothing in it shows single-trial spread.
+  - C17, results 70 ("This supports the subsequent linear feedforward controller design..."): should come after the LTI validation (71-74), next to the conclusion at 77.
+- 14 new tracked changes by Nick since 11-02: results 40 (delay numbers filled in), 50 ("are" to "were" in the heading), 53 (data sentence merged into the opening), 70 (punctuation), intro 6, main 100. The language plan (L-2026-11-25-b) gave 50 and 53 as Aditya's edits; corrected in the plan file.
+- Other open Nick threads on results.tex: C12 (cite two Neuron papers at 19, not added), C13 (Fig 1 restyle, D and E), C14 (a number for the bandwidth limit at 41; Fig 4D now gives 3.7 Hz).
+**State:** JN 5891c87 still local, not pushed. Nothing else changed.
+**Resume:** Aditya decides how to handle C15-C17 (text on Overleaf, Fig 2A redraw, SD vs SEM) and whether to push 5891c87 first.
+
 ### L-2026-11-30-d · Python exporter for Overleaf comments and tracked changes, with a before/after compare
 commit: f0ebecb+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 **Did/Found:**
