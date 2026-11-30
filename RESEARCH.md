@@ -16,6 +16,25 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-11-30-d · Python exporter for Overleaf comments and tracked changes, with a before/after compare
+commit: f0ebecb+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+**Did/Found:**
+- Aditya: "before we do that ill need to export nicks comments again give me the script to do it", then "write an export script instead".
+- New `paper-writing/overleaf_comments_export.py`, a port of `overleaf_comments_export.js` (10-30). Same read-only endpoints (`/project/<id>/threads`, `/ranges`, `/Project/<id>/doc/<doc>/download`), same Markdown layout, plus a `.json` with every thread and change and their ids. Takes the project URL; the `overleaf_session2` cookie comes from `$env:OVERLEAF_SESSION` or a hidden prompt and is not written or printed. Default output `paper/_overleaf_exports/` (gitignored). `--author steinme` filters the .md only. `--compare OLD.json NEW.json` lists threads and changes gone, new, re-anchored or moved, and resolved counts.
+- Positions are counted in UTF-16 units, as Overleaf (JavaScript) stores them, so a line with an emoji or other non-BMP character does not shift later line numbers.
+- Tested offline with fake endpoint data (UTF-16 positions, filter, resolved flag, backtick escape, compare). Not yet run against Overleaf: needs Aditya's cookie. The JN Overleaf project id is not stored anywhere in the repos.
+**State:** script ready; no export taken yet. The last export is `~/Downloads/Closedloop_edit_review_2026-11-02.md` (Markdown only, so `--compare` can't use it).
+**Resume:** `python -X utf8 paper-writing/overleaf_comments_export.py https://www.overleaf.com/project/<id> --author steinme`.
+
+### L-2026-11-30-c · JN Results fixes applied to the JN repo on Aditya's push 38ac9f4 (committed, not pushed)
+commit: 5891c87 (Closedloop_edit) · branch: main · issues: research-hub #92 · pc: Pinnacle
+**Did/Found:**
+- Aditya: "i just pushed again take a look and appl fixes ill push them instead of manual edits this time". His push 38ac9f4 (results.tex only) did part of the L-2026-11-30-b list: bands in 65, 89, 92, 173; 99-100 replaced (old lines commented); 102 numbers; caption B line commented and C/D relettered; 263 macro fixed. It also changed 102 to "similarly state dependent," with no verb, and 93 to a lowercase "relative".
+- Applied the rest with `scratchpad/apply_results.py` (exact-match replacements with asserts): 65 and 89 "1 s" to "2 s"; 89 Hz format and "realtive"; 93 capital and ρ 0.28; 106 "was" added; 107 0.88, 1.04, 0.92; caption B one-model text and axis break; caption D and E added (`\ai`); F lasso and 136 of 408 pixels; G gray shading and plain R²; H split into his first sentence and an `\ai` t-test sentence; 195 typos; 199-200 four-state 4B and pointer to 4B; the old long state section (31 lines) commented under a marker line; disturbance 253-266 lasso numbers (256 now `\ai`). Number edits inside his `\aditya` sentences keep his label, as said in chat. Numbers as in L-2026-11-30-a/-b.
+- No uncommented "2--4" left in results.tex except the 4D residual band. Scratch build: 44 pages, no errors, no undefined references, no overfull boxes.
+**State:** Closedloop_edit main 5891c87, one commit ahead of origin, not pushed. Pushing reaches Overleaf on his pull, which can drop Nick's comments, so it waits for his comment export and his OK.
+**Resume:** after the export, `git -C Closedloop_edit push origin main` with his OK; he pulls on Overleaf, exports again, and runs `--compare`.
+
 ### L-2026-11-30-b · JN Results: line-by-line change list for the current figures (in chat, nothing applied)
 commit: f116682+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 **Did/Found:**
