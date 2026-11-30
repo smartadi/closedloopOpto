@@ -16,6 +16,15 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-11-30-b · JN Results: line-by-line change list for the current figures (in chat, nothing applied)
+commit: f116682+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+**Did/Found:**
+- Aditya: "wait on s3, lets focus on resultstext gimme it here line by line where i need to make changes figures look fine right?". S3 on hold.
+- Figures: JN `images/Figure2.pdf`, `images/Figure4.pdf` and `images/supplementary/S_state_quartile.pdf` are byte-identical (md5) to `paper/figures_final/jn/` (11-18, 11-24 and 11-23 builds). Rendered 2 and 4 and looked: 2G shows relative and absolute 1-4 Hz; 4G prints R² = 0.74; 4H has Mouse 1k above one. Figure 4 row 2 still reads D, C, E left to right (open decision from 11-23).
+- Gave results.tex changes at 94559c7 line numbers in chat: Fig 2 caption 65; Fig 2G text 89, 92, 93, 99, 100, 102, 103; Fig 4 caption 173-179 (old letters, ridge, mixed model); state section 189, 193-194, 210-240, 263; disturbance section 246-259 (lasso numbers). Every number is from the 11-23 paste file, the 11-22 lasso note or L-2026-11-30-a; nothing new computed.
+**State:** list in chat only; Aditya edits on Overleaf.
+**Resume:** sources as in L-2026-11-30-a and `paper/_jn_ai_preview/fig4_lasso_text_2026-11-22.md`.
+
 ### L-2026-11-30-a · JN: list of every 2-4 Hz power line to move to 1-4 Hz; macro error in Aditya's push (nothing applied)
 commit: 3f3cd87+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 **Did/Found:**
