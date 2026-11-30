@@ -39,32 +39,48 @@ H = 3.0;  y0 = 0.72;  yh = 1.90;              % row height; plot box bottom and 
 
 %% A: traces at five amplitudes; the key goes in a right margin, off the traces
 f = open_panel(src,'A',4.1,H);  a = only_ax(f);
-all = findall(a);
-yNew = [-8.3 5.89];                            % lowest SD edge is -8.05; the old limit left a gap below it
-shift = yNew(1) + 0.3 - (-10);
-for o = all'
-    switch o.Type
-        case 'patch'
-            if max(o.YData(:)) == 5.89 || abs(max(o.YData(:)) - a.YLim(2)) < 1e-6  % fit-window band
-                o.YData(o.YData < 0) = yNew(1);  o.FaceAlpha = 0.28;
-            end
-        case 'line'
-            if numel(o.XData) == 2 && all_equal(o.Color,[0 0 0]) && min(o.YData) == -10   % scale bars
-                o.YData = o.YData + shift;  o.LineWidth = 1.0;
-            elseif numel(o.XData) > 100
-                o.LineWidth = 1.0;
-            end
-        case 'text'
-            s = string(o.String);
-            if contains(s,'dF/F'), o.String = ['1% ' char(916) 'F/F']; o.Position(2) = -10 + shift; o.FontWeight = 'bold'; end
-            if contains(s,'250 ms'), o.Position(2) = -10.8 + shift + 0.2; end
+% 2026-11-30 (Nick's review of 11-03; Aditya: "shadin only on the highest amp, remove the modelfit window add
+% a bracket at bottom of figre"): trace_overlay now draws a +/-1 SEM band on the top amplitude only and a
+% tagged bracket for the fit window, so the y range is set from the visible data here instead of the fixed
+% [-8.3 5.89] that the SD bands needed. Laser row above the data, scale bars and bracket at the bottom.
+axH = 2.26;                                    % plot box height, cm (pin below)
+xl = a.XLim;
+L = findall(a,'Type','line');  P = findall(a,'Type','patch');  T = findall(a,'Type','text');
+tr = L(arrayfun(@(o) numel(o.XData) > 100, L));                 % mean traces
+bd = P(arrayfun(@(o) numel(o.XData) > 100, P));                 % error band(s)
+vis = @(o) double(o.YData(o.XData >= xl(1) & o.XData <= xl(2)));   % patch data can be single
+dat = [tr; bd];
+ylo = min(arrayfun(@(o) min(vis(o)), dat));  yhi = max(arrayfun(@(o) max(vis(o)), dat));
+rng = yhi - ylo;
+las = L(arrayfun(@(o) all_equal(o.Color,[1 0 0]), L));  assert(isscalar(las));
+lb = yhi + 0.10*rng;  lh = 0.10*rng;                            % laser baseline and pulse height
+las.YData = lb + [0 0 lh lh 0 0];  las.LineWidth = 0.75;
+ybot = ylo - 0.07*rng;  ytop = lb + lh + 0.03*rng;
+a.YLim = [ybot ytop];
+u = (ytop - ybot) / axH;                                        % data units per cm
+for o = L'
+    if numel(o.XData) > 100
+        o.LineWidth = 1.0;
+    elseif numel(o.XData) == 2 && all_equal(o.Color,[0 0 0])  % scale bars: corner at the bottom left
+        if o.XData(1) == o.XData(2), o.YData = ybot + [0 1]; else, o.YData = [ybot ybot]; end
+        o.LineWidth = 1.0;
+    elseif strcmp(o.Tag,'fitwin_bracket')                       % bracket at the bottom, ends point up
+        o.YData = ybot + [0.08 0 0 0.08]*u;  o.LineWidth = 0.5;  o.Color = [0.3 0.3 0.3];
     end
 end
-a.YLim = yNew;
-pin(a,[0.34 0.38 2.72 2.26]);
+for o = T'
+    s = string(o.String);
+    if contains(s,'dF/F'), o.String = ['1% ' char(916) 'F/F']; o.Position(2) = ybot; o.FontWeight = 'bold'; end
+    if contains(s,'250 ms'), o.Position(2) = ybot - 0.10*u; end
+    if strcmp(o.Tag,'fitwin_label')            % short label: "Model fit window" ran into "250 ms"
+        o.String = 'Fit window';  o.Position(2) = ybot - 0.10*u;  o.VerticalAlignment = 'top';
+    end
+    if strcmp(s,'Laser'), o.Position(2) = lb + 0.02*rng; end
+end
+pin(a,[0.34 0.38 2.58 axH]);                   % 2.58 (was 2.72): the taller traces met the legend swatches
 lg = findall(f,'Type','legend');
 lg.ItemTokenSize = [6 6];  lg.FontSize = 6;  lg.FontWeight = 'bold';
-lg.Location = 'none';  pin(lg,[3.02 0.70 1.08 1.30]);
+lg.Location = 'none';  pin(lg,[3.02 0.45 1.08 1.30]);   % y 0.45 (was 0.70): first rows clear the trace ends
 if poster   % v7 (Aditya 2026-11-10: box 2's panels need titles): one line above the fit-window label
     f.UserData(2) = H + 0.40;
     text(a, 0, 2.26 + 0.32, 'Average response by laser power', 'Units','centimeters', 'FontSize',8, 'FontName','Arial', ...

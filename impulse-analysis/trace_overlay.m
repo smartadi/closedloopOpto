@@ -29,24 +29,44 @@ tShade = [-0.2, 0.5];
 % it invites a question about the fit before the audience has been told there is a fit. Both
 % knobs default to the paper behaviour, so nothing changes unless they are set in the base
 % workspace before running.
-if ~exist('TO_FITWIN','var'), TO_FITWIN = true; end   % false = no shaded window, no label
+% TO_FITWIN: 'bracket' (default since 2026-11-30, Nick's review: "the model fit window can just be a
+% bracket") = a bracket under the traces with its label; true or 'band' = the old full-height grey band;
+% false = no window at all (talk variant).
+if ~exist('TO_FITWIN','var'), TO_FITWIN = 'bracket'; end
 if ~exist('TO_OUTDIR','var'), TO_OUTDIR = '';   end   % non-empty = export here, not figure2/
+% TO_BAND: 'sem' (default since 2026-11-30) or 'sd' (the old band, on the lowest and highest amplitude).
+% Math approved by Aditya 2026-11-30: "lets do shadin only on the highest amp, remove the modelfit window
+% add a bracket at bottom of figre, make sure eror bars are mean +- sem" (method block in chat, answering
+% Nick's 11-03 comment on Fig 2A). Band = mean(t) +/- SD(t)/sqrt(n_a), n_a = trials at that amplitude.
+if ~exist('TO_BAND','var'), TO_BAND = 'sem'; end
+fitwin_band    = isequal(TO_FITWIN, true) || strcmp(string(TO_FITWIN), "band");
+fitwin_bracket = strcmp(string(TO_FITWIN), "bracket");
 
-% Pass 1: +/-1 SD across trials, shown ONLY for the lowest and highest drawn
-% amplitude (subset -> keeps all 5 mean traces legible). Faint fill only, no
-% outline. Drawn first so the mean traces sit on top.
+% Pass 1: error band, drawn first so the mean traces sit on top. Faint fill only, no outline.
+%   'sem': +/-1 SEM across trials, on the highest drawn amplitude only (Aditya 2026-11-30: "traces are
+%          getting too populating"). The SEM is the uncertainty of the mean trace the panel shows.
+%   'sd' : +/-1 SD across trials on the lowest and highest drawn amplitude (the panel until 2026-11-30).
 tw = t_win(:).';
 drawIdx  = find(arrayfun(@(i) mod(i,2)==1 && ~isempty(imp3.dfImp{i}), 1:length(uAmp3)));
-shadeIdx = unique([drawIdx(1) drawIdx(end)]);   % lowest + highest amplitude
-sd_alpha = 0.08;                                 % faint fill
+switch TO_BAND
+    case 'sem', shadeIdx = drawIdx(end);  band_alpha = 0.20;
+    case 'sd',  shadeIdx = unique([drawIdx(1) drawIdx(end)]);  band_alpha = 0.08;
+    otherwise, error('trace_overlay: TO_BAND must be ''sem'' or ''sd''');
+end
 for i = shadeIdx
-    mu_i = mean(imp3.dfImp{i}, 1);              % trials x time -> 1 x time
-    sd_i = std(imp3.dfImp{i}, 0, 1);           % +/-1 SD across trials
+    Y_i  = imp3.dfImp{i};                       % trials x time
+    n_i  = size(Y_i, 1);
+    mu_i = mean(Y_i, 1);
+    sd_i = std(Y_i, 0, 1);                      % SD across trials (n-1)
+    if strcmp(TO_BAND, 'sem'), e_i = sd_i / sqrt(n_i); else, e_i = sd_i; end
+    fprintf('[trace_overlay] %s band: %.2f mW, n = %d trials, max half-width %.3f %%dF/F\n', ...
+        upper(TO_BAND), uAmp3(i)/3, n_i, max(e_i));
     g_i = min(1-0.1*i, 0.78);                   % cap lightest (0 mW) so its swatch shows on white
     col_i = [g_i g_i g_i];
-    fill([tw fliplr(tw)], [mu_i+sd_i fliplr(mu_i-sd_i)], col_i, ...
-        'FaceAlpha', sd_alpha, 'EdgeColor', 'none', 'HandleVisibility', 'off');
+    fill([tw fliplr(tw)], [mu_i+e_i fliplr(mu_i-e_i)], col_i, ...
+        'FaceAlpha', band_alpha, 'EdgeColor', 'none', 'HandleVisibility', 'off');
 end
+for i = drawIdx, fprintf('[trace_overlay] %.2f mW: n = %d trials\n', uAmp3(i)/3, size(imp3.dfImp{i}, 1)); end
 
 % Pass 2: trial-mean traces
 for i = 1:length(uAmp3)
@@ -75,7 +95,7 @@ lgd.Position = [1 - lgp(3) - 0.01, 0.075, lgp(3), lgp(4)];
 % full height and send it to the back (behind traces and SD fills).
 yl_s = ylim(gca);  ylim(yl_s);
 span = yl_s(2) - yl_s(1);
-if TO_FITWIN
+if fitwin_band
     hModelWin = patch([tShade(1) tShade(2) tShade(2) tShade(1)], ...
         [yl_s(1) yl_s(1) yl_s(2) yl_s(2)], [0.8 0.8 0.8], ...
         'FaceAlpha', 0.5, 'EdgeColor', 'none', 'HandleVisibility', 'off');
@@ -95,17 +115,27 @@ text(-0.97, lz_y + 0.02*span, 'Laser', 'Color','r','FontSize',PS.fs,'FontWeight'
 % Model-fit window label at full text size (user 2026-10-30: "make sure the text model fit window
 % is bigger"; it was 3.5 pt). At 6 pt it is wider than the band, so it sits just above the plot
 % box, centred on the band, where nothing else is drawn.
-if TO_FITWIN
+if fitwin_band
     text(mean(tShade), yl_s(2), 'Model fit window', ...
         'FontSize', PS.fs, 'Color', [0.45 0.45 0.45], 'FontWeight', 'bold', ...
         'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'Clipping', 'off');
+end
+% Bracket under the traces for the model-fit window (2026-11-30): end ticks point up at the traces, label
+% below. Tagged so fig2_jn_panels.m can find and place it.
+if fitwin_bracket
+    yb = yl_s(1) - 0.04*span;  tk = 0.05*span;
+    plot([tShade(1) tShade(1) tShade(2) tShade(2)], yb + [tk 0 0 tk], '-', 'Color', [0.3 0.3 0.3], ...
+        'LineWidth', 0.5, 'HandleVisibility', 'off', 'Clipping', 'off', 'Tag', 'fitwin_bracket');
+    text(mean(tShade), yb - 0.02*span, 'Model fit window', 'FontSize', PS.fs, 'Color', [0.3 0.3 0.3], ...
+        'FontWeight', 'bold', 'HorizontalAlignment', 'center', 'VerticalAlignment', 'top', ...
+        'Clipping', 'off', 'Tag', 'fitwin_label');
 end
 
 % TALK LEGEND (2026-08-19, user: "needs the legend shifted farther to bottom right to not
 % overlap the traces, maybe make the text smaller"). The amplitude key is 5 rows deep, and at
 % paper size 'southeast' still lands it on the rebound. Pushed into the bottom-right corner
 % and shrunk -- on a slide the amplitudes are read off the ramp, not the numbers.
-if ~TO_FITWIN
+if isequal(TO_FITWIN, false)
     lgd.FontSize = max(3.5, PS.fs * 0.75);
     lgd.Units = 'normalized';
     pos = lgd.Position;

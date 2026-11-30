@@ -16,6 +16,21 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-11-30-f · JN Fig 2A: ±1 SEM on the top amplitude, fit window as a bracket; error-bar audit of the other figures
+commit: 6cb9b25+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+Math approved by Aditya 2026-11-30: "traces are getting too polulating lets do shadin only on the highest amp, remove the modelfit window add a bracket at bottom of figre, make sure eror bars are mean +- sem" (method block in chat: band = ȳ(t) ± SD(t)/√n_a, n_a = trials at amplitude a; he narrowed it from five traces to the top amplitude).
+**Did/Found:**
+- Answers Nick's 11-03 comment C15 on panel A. `impulse-analysis/trace_overlay.m`: new `TO_BAND` ('sem' default, 'sd' = the old band on the lowest and highest amplitude) and `TO_FITWIN` ('bracket' default; true/'band' = old grey band; false = none, as the talk variant). Prints n per drawn amplitude.
+- Run (MATLAB R2025b batch; the MATLAB MCP returned "No method 'mcpEval'"): `load_experiments` 246 s, AL_0033 2025-01-29 e1 (Mouse 1b). n = 196 (0 mW), 84 (0.37), 85 (0.70), 84 (1.07), 82 (1.43 mW). SEM band on 1.43 mW, largest half-width 0.730 %ΔF/F. Exp 3 cached at `scratchpad/fig2A_exp3.mat` for reruns without the server.
+- `impulse-analysis/fig2_jn_panels.m` A block: y range from the visible traces and band (was fixed [-8.3 5.89] for the SD bands); laser row above the data; scale bars and bracket at the bottom; bracket label "Fit window" (the full label ran into "250 ms"); plot box 2.58 cm wide (was 2.72) and legend y 0.45 cm (was 0.70) so the taller traces clear the swatches. Panel restyle runs all panels; B-G came out with ~1 px shifts, so they were restored from `jn/_before_2026-11-30/` (byte-identical, asserted).
+- `fig2_jn_crop.py`, then `fig2_jn_build.jsx` through Illustrator COM: `jn/Figure2.pdf` 17.60 x 6.40 cm; `sls_audit_pdf.py` 0 required. Previous build in `jn/_before_2026-11-30/`.
+- JN (Closedloop_edit): figure commit 98f4fbc placed directly on Overleaf's 38ac9f4 (only `images/Figure2.pdf`), with the text commit after it (5891c87, now 18af470). Not pushed.
+- Root CLAUDE.md shading rule: Fig 2A noted as the exception.
+- NC shares `trace_overlay.m`: its Fig 2A gets the SEM band and bracket at its next `PAPER_FINAL` rebuild (not rebuilt now).
+- Error-bar audit of every other JN figure (read-only subagent, captions and producer code). Mean ± SEM: 2B, 4B, 4C, S1C (over 500 resamples), S1D, S5 B-D. Not mean ± SEM: SD across trials (3B, 3C, 5C, 5D, 6D, S3 D, S4 A, 4H per-session dots); t-based 95% CI of a geometric mean across sessions (3H, 3I, 4D, 4H band); percentile bootstrap 95% (4E); median and IQR (2D over 200 split-half R², 5G); percentile box (S2 D-F right column); SEM of the squared error, square-rooted (5F, 6K). Caption mismatches: 6K draws a band its caption never names (`ctrl_mpc_sine_panels.m:74-76`); 4D shades only the during-stimulus curve; 2D says 100 split-halves where the IQR is over 200 values (100 splits x 2 directions). Stale registry: PAPER.md:96 lists a CI on 2F that is not drawn; PAPER.md:94 names an old 2D file. In passing: the 2C legend R² is from traces averaged over all splits, not "this split".
+**State:** Fig 2A done here and staged in JN (unpushed). Caption A text for Overleaf drafted in chat. Other figures unchanged; each switch to SEM needs Aditya's choice.
+**Resume:** rerun panel A: `matlab -batch` with `scratchpad/run_fig2A.m`, then `fig2_jn_panels`, crop, build; restore B-G from the backup.
+
 ### L-2026-11-30-e · Nick's comment export before the pull; his three 11-03 comments are still open; JN push held
 commit: b4581da+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 **Did/Found:**
