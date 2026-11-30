@@ -54,6 +54,8 @@ paper/figures_final/jn/
 paper/from_anna_*/
 paper/*.zip
 paper-writing/stat_tables_preview/
+# Overleaf review exports (co-author comments; paper-writing/overleaf_comments_export.py).
+paper/_overleaf_exports/
 # Lab-style comparison (2026-11-05): rebuilt by paper-writing/labstyle_remake.m and
 # labstyle_assemble.py; only its README is tracked.
 paper/figures_labstyle/*

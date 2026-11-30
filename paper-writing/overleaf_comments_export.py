@@ -11,7 +11,7 @@ Export (writes <name>_review_<YYYY-MM-DD_HHMM>.md and .json into --out):
     --author steinme   keep only one reviewer (fragment of first name, last name or email);
                        default '' keeps everyone. The .json always keeps everyone.
     --name Closedloop_edit   name used in the file names and the title.
-    --out paper/_overleaf_exports   output folder (paper/ is gitignored).
+    --out paper/_overleaf_exports   output folder (gitignored: the exports hold co-authors' comments).
 
 Sign-in: the script needs your Overleaf session cookie. In the browser, on overleaf.com:
 F12 -> Application (Chrome/Edge) or Storage (Firefox) -> Cookies -> https://www.overleaf.com
