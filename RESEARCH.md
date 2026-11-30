@@ -16,6 +16,20 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-11-30-a · JN: list of every 2-4 Hz power line to move to 1-4 Hz; macro error in Aditya's push (nothing applied)
+commit: 3f3cd87+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+**Did/Found:**
+- Aditya: "i pushed from overleaf check that then lets rework , there is text stating 2-4Hz reltative, we need to fix it to 1-4hz". Pulled JN to 94559c7 (Overleaf d5093dd merged with 439ed4d; Figure4.pdf is still 439ed4d's). His push changed results.tex only. He pasted the short state section at 188-209, edited its first four sentences and marked them `\aditya`, labelled the Fig 4 caption title `\aditya`, and changed the Preview heading to `\adityai{`.
+- **Compile error:** `\adityai` is not defined in main.tex, so `latexmk` on 94559c7 stops at results 263 ("Undefined control sequence"). With `\aditya` there it compiles, 45 pages, no errors or undefined references.
+- Every 2-4 Hz power line in JN, grepped at 94559c7. Results 65, 89, 92, 93 and 100 (Fig 2G, moved to 1-4 Hz and [-2, 0) s on 11-14). Results 173 (Fig 4 caption A) and 233 (old long state section, still below his short one at 210-240). Methods 479, 480 and 489. Supplementary 71-75 and S3 168 and 177. stat_tables 40, 41, 44 and 103. Results 204 (4D residual band) stays at 2-4 Hz; Discussion has none; abstract already 1-4 Hz.
+- Results 193-194 (his new text) carry the old 4B numbers (init + motion + absolute model) and point relative power to S3. Four-state 4B, read from `controller-analysis/data/f4_error_decomp.mat` `DEC.both.Us` (11 sessions; means equal the saved `Up`), mean ± SEM at 0-1 s / 1-3 s: init-dev 0.318 ± 0.039 / 0.015 ± 0.016; motion 0.001 ± 0.008 / -0.001 ± 0.006; relative 0.012 ± 0.008 / 0.0255 ± 0.0250; absolute 0.056 ± 0.032 / 0.120 ± 0.045.
+- The 11-23 paste-file block for Methods 535-536 ("each power measure enters its own three-factor model; 4B shows the absolute model") is wrong since 4B became the four-state model (L-2026-11-24-b). Drafted a replacement. The 537 check (sessions under 30 trials change no mean by > 0.03) was run for the old model and is not rechecked; `f4_error_decomp.mat` has no per-session trial counts.
+- 4B axis break 0.2 to 0.25 (`fig4_paper_panels.py:261`); 4A colours from `f4_state_exemplars.m:62`.
+- Wrote `paper/_jn_ai_preview/jn_1to4Hz_fixes_2026-11-30.md` (gitignored): one block per line, sources, and three S3 options (S3.pdf in JN is still the 11-03 build with relative 2-4 Hz in the figure).
+- Scratch copy of 94559c7 with `\aditya` at 263, the new blocks (results 193-194, caption A-C, Methods 534-538) and 210-240 commented: `latexmk` 44 pages, no errors, no undefined references, no overfull boxes.
+**State:** nothing applied to JN; Aditya pastes on Overleaf. S3 rebuild waits on his choice of option.
+**Resume:** the md is the list; the 11-23 paste file still holds the Fig 4 caption D-H and the other non-band changes.
+
 ### L-2026-11-25-b · JN language plan drawn from Aditya's own Overleaf edits
 commit: 1f02c23+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 **Did/Found:**
