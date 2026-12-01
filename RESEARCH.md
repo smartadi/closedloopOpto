@@ -16,6 +16,17 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-01-h · Citations for absolute 1-4 Hz power as cortical synchronization
+commit: 869b6b6+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change; no file in JN changed. Aditya: "i want abs power to represent synchronized brain state, which is seen in mamals when they are drowsy, and reltative power as something seen(origin unknown to me)"; then "that kenneth harris paper here maybe".
+**Did/Found:**
+- Full texts read (PMC author manuscripts via NCBI efetch): Harris2011 (PMC3324821), Reimer2014 (PMC4323337), McGinley2015 (PMC4631312), Vinck2015 (PMC4425590), Jacobs2020 (PMC7758730). DOI, volume and pages match refs.bib.
+- Harris2011 defines the synchronized state (population rate fluctuating strongly at ~100 ms or slower, high low-frequency LFP power; largest in sleep and anesthesia, smaller in quiet wakefulness; a continuum). Vinck2015: mouse V1 1-4 Hz LFP power fell 2.5-fold with arousal, R = -0.93 with pupil. McGinley2015: small pupil went with high 1-4 and 2-10 Hz Vm power, glossed by the authors as "periods of drowsiness and/or inattentiveness", the only use of drowsiness in the five. Jacobs2020: low-frequency (3-6 Hz) widefield GCaMP power reflects local synchronized spiking and is higher before Miss trials.
+- Re-ran the rho in the sentence: within-session Spearman of rel_delta and abs_delta in `data/stats_v2/corrected/trials.csv` is median 0.610, range 0.380-0.803, 15 sessions, 1670 trials (unchanged).
+- Snippets in `paper/_jn_ai_preview/fig4_state_power_text_2026-12-01.md` (local): Results L196, Methods L482, Discussion L14 (only absolute power tracks synchrony now), Discussion L16 keeps Arieli1996/Shimaoka2019 for the additive claim. No species named: the specific evidence is mice.
+**State:** Snippets sent; Aditya edits on Overleaf.
+**Resume:** none for this item; Methods consistency repair follows (L-2026-12-01-i).
+
 ### L-2026-12-01-g · Arieli 1996 and Shimaoka 2019 checked against the absolute-power sentence
 commit: 7296f52+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No math change; no file in JN changed. Aditya: "in results help me analyze these citations first" (his new Overleaf sentence; same claim as held Results L197 and Methods L482).
