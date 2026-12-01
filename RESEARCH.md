@@ -16,6 +16,19 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-11-30-h · Audit of the JN figures as included (no files changed)
+commit: e876ccf+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+**Did/Found:** Ran `sls_audit_pdf.py` on every PDF JN includes and looked at each at 150-300 dpi.
+- Fig 1: JN's `images/Figure1.pdf` is the 11-02 build, 18.00 cm wide; the 17.60 cm build (`jn/Figure1.pdf`, 11-05, 0 required) never went to JN. The figure is lettered A-E (C = latency histogram), but the caption and text use A-F (B and C both the brain image, F the latency): results 21 "B,C", 40 "F", discussion 49 "F", methods 100 "F". Caption F and methods 100 say 200 loop cycles; the histogram is n = 175 (2026-11-02 [LAT-JN] entry). Nick C13 (harmonize type, panel sizes, redraw D and E) still open.
+- Fig 3: G's y scale bar is labelled "RMSE dF/F" with no value (`step_response.m:69`, YLength 1). G's faint session traces are 0 outside the 3-6 s window by construction (dev = trace minus itself there, `step_response.m:41-48`), so each draws a flat line at 0 and a vertical jump at onset and offset. D's y scale label sits on the traces. A, B, F, G say "dF/F"; D, E say "ΔF/F".
+- Fig 4: the middle row is lettered D, C, E from left to right. H's x labels read "Mouse1h" (no space).
+- Fig 5: 2 required (A, raster schematic, "Target level" at 2.9 pt). E has no y scale bar. C's key says "mean ± std". B, C say "dF/F".
+- Fig 6: 17 required, all in panel A (3.3-4.7 pt). Locked figure; type only. B's "apply 1st"/"plan" and L's key overlap traces.
+- Supplement: S4 is a caption-only float (artwork pending). S3 says "abs 1-4Hz". The "rel 2-4Hz" files in `images/supplementary/` (f4_decomp_unique_*, f4_exemplars_sessions) are not included anywhere.
+- Fig 2: 0 required. Nick C16 (what in 2B shows single-trial variation) still open.
+**State:** Nothing changed; list given to Aditya to choose from.
+**Resume:** Fixes wait on his pick. Fig 3G's zero segments are a display fix (NaN outside the window), not a math change.
+
 ### L-2026-11-30-g · JN Fig 2A: SEM band on the lowest amplitude too; captions 2A, 2D, 4D, 6K fixed in the JN repo
 commit: 657d475+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 Math approved by Aditya 2026-11-30: "add shading to lowest amp as well, then fix caption too, main text ill edit meself" (extends L-2026-11-30-f: same SEM definition, now on the lowest and highest drawn amplitude).
