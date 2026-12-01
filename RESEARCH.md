@@ -16,6 +16,18 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-01-b · JN Fig 1 rebuilt for Nick's C13: one type family, D and E redrawn (draft, not in JN)
+commit: f45083d+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change: layout and style only. C uses the same 175 latencies and 1 ms bins. Method gate (it matched `place(`, the layout function) cleared by Aditya 2026-12-01: "Approve".
+**Did/Found:**
+- Nick's C13 (Overleaf, 2026-11-02): "harmonize font sizes, panel sizes and positioning, re-draw panels D and E for clarity". The current `jn/Figure1.pdf` mixes Arial, Helvetica and Nimbus (D and E are Anna's SVGs rendered by MuPDF), at 5.3, 6.8, 7, 9.7 and 10 pt; C has 7 pt bold ticks.
+- New `paper-writing/fig1_jn_latency_dump.m` runs `latencyAnalysis.m` up to the `latency_ms` line on test 2026-04-23/1 (lab server, read only) and writes `paper/figures_final/jn/fig1/latency_ms_test_2026-04-23_1.csv`: n = 175, mean 29.03 ms, median 29.00, range 14.0-47.0, the same as [LAT-JN] on 11-02. Its first run failed (`run()` moves into `paper-writing/`, so `readlines` could not find the script); it now changes to the repo root first.
+- New `paper-writing/fig1_jn_panels.py` (venv matplotlib) draws C, D and E at print size in Arial: 7 pt labels, 6 pt ticks and subscripts, 0.75 pt lines, 0.5 pt axes. D keeps Anna's content and the to-scale trigger trace at 1.24 mm/ms (was 0.7), so the laser update lands under the right column; its controller box reads "PI controller" (was "Controller") to match E. E keeps her loop and e = y - r (methods eq:error).
+- New `paper-writing/fig1_jn_build.py` (PyMuPDF) places A-E on the 176 mm page: A is wfpath at 7/20.95; B is the same frame and markers at 50 mm wide (was 34), with the key in one row under it and the 1 mm bar (50/9.69 = 5.16 mm) on the image's dark top-right corner; letters are 10 pt Arial Bold with cap tops on each row's top line. Output `jn/Figure1_c13_draft.pdf`, 17.60 x 11.95 cm (was 17.60 x 11.53). `sls_audit_pdf.py`: 0 required, sizes 6, 7 and 10 pt, all Arial.
+- Unanchored critique (sub-agent, PNG only). Fixed: E's thumbnail was pixelated (matplotlib wrote PDF rasters at 100 dpi, now 600), "Input u" touched the System box (box 22 to 20 mm), labels ran close to E's right edge, D's left boxes had different widths, D's microcontroller arrow was short, D's trace ended in a stub, C's bins merged (0.3 pt white edges). Left for Aditya: state e = y - r in the legend, draw the latency spread in D, mark the mean on C, one name each for the stimulation and the output across B, D and E, orientation on B, the "Image API" wording, A's lowercase labels and "0.63x", a delay block in E, the integrator drawn as an integral in a 35 Hz loop.
+**State:** Draft built and sent, not in JN. `jn/Figure1.pdf` unchanged. `paper/` is gitignored, so the draft PDF and PNG are local only.
+**Resume:** Aditya reviews the draft and the open choices. If he picks it, copy it to `jn/Figure1.pdf` (keep a `_before_` copy), sync it to the JN images, and push only on his OK.
+
 ### L-2026-12-01-a · JN push: Figs 1-3 and their captions on GitHub; Results text held
 commit: 283286b+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No math change. No figure or number changed; this entry only records which JN commits went to GitHub.
