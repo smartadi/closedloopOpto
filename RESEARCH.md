@@ -16,6 +16,17 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-01-f · One list of every open JN text edit; what Nick is likely to flag in Fig 2
+commit: e39b4e6+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change; nothing applied to JN. Aditya: "lets extrapolate based on nicks comments what he might flag from figure 2 afterwards, also give me all the text edits needed".
+**Did/Found:**
+- `paper/_jn_ai_preview/jn_text_edits_all_2026-12-01.md` (local, untracked like the other preview files): every open JN text edit against GitHub bc84bcd, by file. Results: the held commit 7410106 as 17 line edits (generated from the diff), Fig 1 section (Nick C12, C14, his tracked lines L20-22 and L40, caption B/D/E), Fig 2 section (C16, C17, typos, tense). Methods (e = y - r, latency L100, lasso, 1-4 Hz), Discussion L49 and L40, Introduction L22, supplement, Tables 3/5/6, refs.bib, abstract. Each "now" quote is asserted against the GitHub text.
+- Checked: parts 2 and 3 applied to a scratch copy of JN main compile clean (44 pages, no errors, no undefined references, no overfull boxes). The first try found that replacing L69 alone drops the `\aditya{` whose group closes at L74, and that a blank line left by deleting L82 breaks the L79-84 group; both items now say so.
+- Found: Results L82 cites Fig 2D for "peak-normalized responses" (2D is held-out R2; no panel shows them). Caption G calls the dashed line "no stimulus trials"; it is the stimulus-free window before each stimulus (Results L96). Results L43 gives a 1.5 Hz limit that I could not trace to a script, next to 3.7 Hz in Fig 4D and 2.6-4 Hz in Discussion L49 (1/(2 pi tau) for tau = 43 and 61 ms: 3.70 and 2.61 Hz, computed today). Introduction L22 uses the whole-session 24 ms median; Fig 1 shows 29 ms. Still not on GitHub from earlier lists: lasso Methods and its two bib entries, Methods 1-4 Hz, Tables 3, 5, 6, the state supplement caption. C12: Avitan2022 and Dimakou2025 are in refs.bib but cited nowhere; both DOIs re-checked on Crossref today.
+- Likely Nick flags on Fig 2 (from his C13-C17 patterns), figure side: B four similar blues and a negative "suppression" axis; E colorbar label "R2 (free gain)" sits beside F; unit labels differ (A "1% dF/F", B "% dF/F", C "dF/F (%)"); "Mouse 5a" in B but "M5a" in D-F; A stops at 1.43 mW while C shows 1.63 mW for the same session; "LTI" in titles; G sits under a figure title about the trial average. Not changed: figure edits wait for Aditya.
+**State:** List sent; JN text unchanged; no figure changed.
+**Resume:** Aditya pastes on Overleaf (bottom up per file) or OKs pushing the held commit; decisions in the list: Results L43 (1.5 Hz), Intro L22 (24 vs 29 ms), "monotonically" in L69, S3 rebuild. Fig 2 figure fixes on his word.
+
 ### L-2026-12-01-e · JN Figure 1 pushed to GitHub (bc84bcd, image only); Results text still held
 commit: ea05553+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No math change. Aditya 2026-12-01: "Push bc84bcd".
