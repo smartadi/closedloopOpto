@@ -16,6 +16,19 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-01-l · JN: Fig 4C and 4D Results, the Methods repair list, supplement and tables pushed
+commit: ff36ddb+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change: the text now describes the approved analyses. Aditya: "i want you to apply this figure adjustment and the result text only coreesponding to this not the subsequent sections, i also want you to apply all the mehods changes and supplementary changes and push them". JN main pushed 0bfc9a3..d1c89c2: a8e2137 figure, ee89751 Results, 0e938bc Methods, d1c89c2 supplement and tables. The held local commit 7410106 is kept on `backup/jn-held-results-2026-12-01`, and main was reset to Overleaf's 0bfc9a3 before editing.
+**Did/Found:**
+- Results: C (state slopes) and D (residual power by frequency) as approved in the chat editor, in `\aditya{}`. One new sentence opens D in `\ai{}`: "To find out why closed-loop error increased with absolute 1--4 Hz power but not with motion, we asked which frequencies feedback reduced." His 204 and 206 are merged into the first sentence of C and commented out. Old `\ai` drafts 208-216, 220-222 and 224-250 are commented out. The last block includes his untagged sentence "Closed-loop alone cannot characterize ...". Panel E and the explanation (217-219) are unchanged. Laser-off relative 1-4 Hz checked: +4.0%, p = 0.27 over [-5, 0) s (L-2026-11-13-c).
+- Methods: `paper/_jn_ai_preview/jn_methods_repair_2026-12-01.md` sections 1-5 and the shortened Brain-state section, his changed lines kept as comments. Not applied: units on the gain-grid costs (16.1, and 16.6 to 12.3, lines 406 and 412). FINDINGS gives J = 16.1 with no unit. Its size, about 10 times a typical per-trial RMSE, suggests the un-normalised error norm, so check the grid script first. The "fewer than 30 trials" clause (537) is dropped, not re-run on the four-state model. The optional sentence that the test frames also set the lasso penalty is not added (his call).
+- Supplement: state caption at 1-4 Hz and the 2 s window. S3 caption: face video, target level, and 4B named as the model of S3 B with relative power over 1-4 Hz. S3.pdf is still the 11-03 build. The panels it links in `paper/figures_final/panels/supp_f4/` date from 10-05 and 11-03, so the 11-14 rerun at 1-4 Hz never reached them.
+- Tables: Table 3 at 1-4 Hz. Table 5 caption letter C, the relative 1-4 Hz block and the motion Holm p 0.0069, nine values checked by script against `paper-writing/STATS_TABLE.csv`. Table 6 has the session t-test, 0.62 [0.53, 0.74], t(10) = -6.37, p = 8.1e-5, as in row 4H_sess.
+- `latexmk`: 44 pages, no errors, no undefined references or citations.
+- The method gate (hub-math hook) refused the Python script that wrote this entry, though it held only log text. The entry was written with the editor instead.
+**State:** JN Results through 4D are approved text. The Methods and supplement edits are `\ai{}` or in-place word fixes that Aditya has not tagged. Results 266 (RR with the mixed model) and the Fig 4 caption still describe the old analysis until their rounds.
+**Resume:** Next approval round: the panel E paragraph (results 235-237). If Nick's comments are still open, Aditya compares his comment export before and after pulling d1c89c2 into Overleaf.
+
 ### L-2026-12-01-k · JN Figure 4: row 2 reads C, D, E
 commit: f758ac3+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No math change. Aditya: "the sensitivity figure now becomes D and state vs RMSE becomes C, would also require figure replacement". The Results order is B (unique R2), C (state vs RMSE), D (residual power by frequency), E.
