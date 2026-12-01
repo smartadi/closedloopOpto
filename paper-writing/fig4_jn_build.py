@@ -3,9 +3,11 @@ same story, DCE is same story and FGH is same story").
 
     python -X utf8 -I paper-writing/fig4_jn_build.py [--out DIR]
 
-Layout, 17.6 cm wide, letters as Aditya set them (row 2 reads D, C, E):
+Layout, 17.6 cm wide, letters as Aditya set them. Row 2 reads C, D, E since 2026-12-01 (Aditya: "the
+sensitivity figure now becomes D and state vs RMSE becomes C, would also require figure replacement");
+it read D, C, E before:
   row 1  A state exemplar trials (0-1 s and 1-3 s shaded)  |  B unique R^2 in those two windows
-  row 2  D CL/OL residual power  |  C state quartile tiles  |  E Q4/Q1 state spectra
+  row 2  C state quartile tiles  |  D CL/OL residual power  |  E Q4/Q1 state spectra
   row 3  F predictor kernel map  |  G A = G + L  |  H rejection ratio
 
 A is f4_state_exemplars.m (JN version, same picks as 2026-11-14, L-2026-11-19-b; 0 and target
@@ -47,7 +49,7 @@ SRC = {
     'G': IMG / 'f4_agl.pdf',
     'H': PAN / 'f4_cl_reject_RR.pdf',
 }
-ROWS = [['A', 'B'], ['D', 'C', 'E'], ['F', 'G', 'H']]
+ROWS = [['A', 'B'], ['C', 'D', 'E'], ['F', 'G', 'H']]
 INSET = {'F': 0.4}          # F's title starts at its left edge, so the row starts right of the letter
 
 

@@ -16,6 +16,16 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-01-k · JN Figure 4: row 2 reads C, D, E
+commit: f758ac3+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change. Aditya: "the sensitivity figure now becomes D and state vs RMSE becomes C, would also require figure replacement". The Results order is B (unique R2), C (state vs RMSE), D (residual power by frequency), E.
+**Did/Found:**
+- `paper-writing/fig4_jn_build.py`: row 2 order from D, C, E to C, D, E. Letters unchanged: C state quartile tiles, D CL/OL residual power, E Q4/Q1 state spectra. Docstring updated.
+- Rebuilt `paper/figures_final/jn/Figure4.{ai,pdf,png}`: 17.60 x 13.08 cm, row 2 at x = 0, 8.10 and 13.00 cm. `utils/sls_audit_pdf.py`: 0 required issues (type 6, 7 and 10 pt). On the PNG the letter C sits clear of the C tiles.
+- Copied to `Closedloop_edit/images/Figure4.pdf` (JN a8e2137, pushed with L-2026-12-01-l).
+**State:** JN Figure 4 reads A, B / C, D, E / F, G, H. The Fig 4 caption still has the old letters (no D or E line, E-G for F-H) until the caption round.
+**Resume:** `py -3 -X utf8 -I paper-writing/fig4_jn_build.py`, then copy `Figure4.pdf` into JN `images/`.
+
 ### L-2026-12-01-j · Review session's Results pass: Fig 2 power definitions drafted, its open numbers checked
 commit: 340ef0e+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No math change; nothing applied to JN. The brain_paper writing review session (relaying Aditya: "send message to other brain paper session and see if we can make any further adjustments") left Results L91-93 to this session and listed six open numbers.
