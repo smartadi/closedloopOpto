@@ -16,6 +16,13 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-01-e · JN Figure 1 pushed to GitHub (bc84bcd, image only); Results text still held
+commit: ea05553+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change. Aditya 2026-12-01: "Push bc84bcd".
+**Did/Found:** Fetched first: origin/main was still 3bddd77 and an ancestor of bc84bcd. `git push origin bc84bcd:main` moved smartadi/Closedloop main 3bddd77..bc84bcd; `git diff --name-only 3bddd77 origin/main` lists only `images/Figure1.pdf`, so the push carries no .tex (figures-only rule while Nick's comments are open). Local main is one ahead (7410106, the Results commit). JN build of local main: 44 pages, no errors.
+**State:** GitHub has the C13 Figure 1; Overleaf gets it when Aditya pulls. The caption still says "bracket" and "laser input", and three sentences cite "Figure 1F" (wording in `paper/_jn_ai_preview/fig1_c13_text_2026-12-01.md`).
+**Resume:** Aditya pulls into Overleaf and compares his comment export before and after. He edits the caption and the 1F references there. The Results commit goes up only on his word.
+
 ### L-2026-12-01-d · JN Figure 1 replaced by the C13 layout (JN commit bc84bcd, not pushed)
 commit: cf03150+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No math change. Aditya 2026-12-01: "Replace it".
