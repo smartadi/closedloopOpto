@@ -11,7 +11,8 @@ Type (paper/FIGURE_RULEBOOK.md §3): Arial; schematic labels 7 pt regular, axis 
 subscripts 6 pt. Lines (§4): connectors, boxes and traces 0.75 pt, axes 0.5 pt. Each canvas is drawn in mm
 (one data unit = 1 mm), so every position below is a printed distance.
 D keeps Anna's content (2026-10-29) and its to-scale trigger trace: blue exposures every 28.57 ms (blue and
-violet alternate at 70 Hz), 14 ms long, laser update at the mean latency after the first exposure starts.
+violet alternate at 70 Hz), 14 ms long, stim update at the median latency after the first exposure starts; its
+label gives the median and range of C's latencies. Stimulation is called "Stim" in B, D and E (Aditya 2026-12-01).
 E keeps her loop and the sign convention e = y - r (methods.tex eq:error; light only lowers activity).
 """
 import sys
@@ -131,7 +132,12 @@ def panel_c(out, csv):
     save(fig, out, 'panel_c_latency')
 
 
-def panel_d(out, lat=29.0, lat_label='Latency, 29 ms mean'):
+def panel_d(out, csv):
+    v = np.loadtxt(csv)
+    lat = float(np.median(v))
+    lat_label = f'Latency, median {lat:.0f} ms'             # above the arrow
+    spread = f'(range {v.min():.0f}–{v.max():.0f} ms)'      # below it: one line would cross the vertical arrows
+    print(f'[D] {lat_label} {spread} (n = {v.size})')
     W, H = 64.0, 60.0
     fig, ax = canvas(W, H)
     L, R = 10.0, 46.0                  # left and right columns of boxes
@@ -149,13 +155,14 @@ def panel_d(out, lat=29.0, lat_label='Latency, 29 ms mean'):
     # latency: from the first exposure's start to the laser update, between the two vertical arrows
     arrow(ax, [(L, 11.8), (R, 11.8)], color='k', both=True)
     ax.text((L + R) / 2, 12.6, lat_label, ha='center', va='bottom')
-    ax.text(R + 1.0, 9.1, 'Laser update', ha='left', va='baseline')
+    ax.text((L + R) / 2, 9.1, spread, ha='center', va='baseline')
+    ax.text(R + 1.0, 9.1, 'Stim update', ha='left', va='baseline')
 
     # layer labels sit right of the left column's arrows, which cross the hardware band
     band(ax, 0.5, 15.5, W - 0.5, 32.0, 'Hardware layer', lx=L + 1.5)
     box(ax, L, 22.5, 16.5, 8.0, 'Widefield\nimaging')
     box(ax, R, 27.5, 19.0, 4.6, 'Microcontroller')
-    box(ax, R, 19.5, 19.0, 4.6, 'Optogenetics')
+    box(ax, R, 19.5, 19.0, 4.6, 'Stim')
     band(ax, 0.5, 35.0, W - 0.5, 59.5, 'Software layer', lx=L + 1.5)
     box(ax, L, 40.5, 16.5, 4.6, 'Image API')
     box(ax, 28.0, 50.5, 17.0, 8.0, 'Signal\nprocessing')
@@ -167,7 +174,7 @@ def panel_d(out, lat=29.0, lat_label='Latency, 29 ms mean'):
     arrow(ax, [(36.5, 50.5), (R, 50.5), (R, 42.8)])
     arrow(ax, [(R, 38.2), (R, 29.8)])                   # command to the microcontroller
     arrow(ax, [(R, 25.2), (R, 21.8)])
-    arrow(ax, [(R, 17.2), (R, hi)])                     # laser update, on top of the next exposure
+    arrow(ax, [(R, 17.2), (R, hi)])                     # stim update, on top of the next exposure
     assert e2 < R < e2 + expo * s
     save(fig, out, 'panel_d_pipeline')
 
@@ -209,7 +216,7 @@ def panel_e(out, frame_png):
     ax.text(62.3, y0 + 2.4, '+', ha='center', va='center')
     ax.text(68.3, y0 + 3.7, '+', ha='center', va='center')
     arrow(ax, [(68.2, y0), (79.0, y0)])
-    ax.text(73.6, y0 - 4.0, r'Input $u$', ha='center', va='baseline')
+    ax.text(73.6, y0 - 4.0, r'Stim $u$', ha='center', va='baseline')
     # system and its other inputs
     box(ax, 89.0, y0, 20.0, 13.0, 'System\n(mouse cortex)')
     arrow(ax, [(82.5, 51.0), (82.5, y0 + 6.5)])
@@ -234,5 +241,5 @@ def panel_e(out, frame_png):
 if __name__ == '__main__':
     out = Path(sys.argv[1])
     panel_c(out, out.parent / 'fig1' / 'latency_ms_test_2026-04-23_1.csv')
-    panel_d(out)
+    panel_d(out, out.parent / 'fig1' / 'latency_ms_test_2026-04-23_1.csv')
     panel_e(out, out / 'frame.png')

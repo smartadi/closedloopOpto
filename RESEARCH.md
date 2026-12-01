@@ -16,6 +16,19 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-01-c · JN Fig 1 C13 draft: median and range in D, Stim naming, A in sentence case, A/P on B
+commit: ac6a4d3+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No method change. Aditya 2026-12-01: "fix open problems: 1) keep e = y-r and keep it consistent across paper 2) write median latency and spread 3) make the naming consistent to Stim 4) add orientation marks to B, repair A to first letter upper case, its ok E does not need delay block". The median is his choice; the spread is the range (min to max) of the same 175 latencies, my reading of "spread", already printed by the dump.
+**Did/Found:**
+- D (`fig1_jn_panels.py`): the latency label is read from the CSV, "Latency, median 29 ms" above the arrow and "(range 14-47 ms)" under it (one line, 45.7 mm, crossed both vertical arrows). The trace is drawn at the median, 29.00 ms, the same 29 ms as before, so no position moved. n = 175, median 29.00, range 14.0-47.0 (run output).
+- "Stim" for the stimulation in B (key), D ("Optogenetics" box and "Laser update") and E ("Input u"), as Aditya wrote it.
+- A (`fig1_jn_build.py` `panel_a`): Camera, Galvos, Alternating LEDs, Sample, and 0.63x as 0.63 times sign. The old spans are redacted (line art kept) and rewritten in Arial at the original 20.95 pt, anchored as the originals (centre, left or right edge); written to `jn/fig1_c13/panel_a_wfpath.pdf`. "638 nm laser" and the dichroic labels start with a number and stay.
+- B: white A/P double arrow in the dark top-left corner. Source: the session display view for AL_0039 2025-04-19 (`controller-analysis/data/cp_orient_ctrl_AL_0039_0419_e1.mat`, created 2026-09-07, confirmed = 1) is the identity (tr = fu = fl = 0, rot = 0), and cp_orient sets up/down by hand as anterior up, so the native frame in B is anterior up. Left/right is not marked: cp_orient only puts the stimulated hemisphere on the right by convention, there is no bregma registration, and the camera images the cortex via a dichroic reflection.
+- e = y - r: the figure already draws it. The JN text uses the same sign but `y_{\mathrm{ref}}` (methods L128, L194, L203, L208, L281), the sine section uses `r` for the positive depth (L265-266, `y_ref,k = -r~_k`, `e_k = y_k + r~_k`), and L599 uses `r = -5%`. Line-by-line edits to make `r` the signed reference everywhere, plus Fig 1 caption edits and the latency conflicts (Intro and Methods L101: 24.0 ms median over a whole session; Methods L100: "200 loop cycles (Fig 1F)"), are in `paper/_jn_ai_preview/fig1_c13_text_2026-12-01.md`. No JN file was edited.
+- `jn/Figure1_c13_draft.pdf` 17.60 x 11.95 cm; `sls_audit_pdf.py`: 0 required, sizes 6, 7, 10 pt.
+**State:** Draft built and sent; not in JN; `jn/Figure1.pdf` unchanged. JN text edits are suggestions in the preview file.
+**Resume:** Aditya decides on the draft and on the text edits (his to make on Overleaf). If he picks the draft, copy it to `jn/Figure1.pdf` with a `_before_` copy, sync to the JN images, push only on his OK.
+
 ### L-2026-12-01-b · JN Fig 1 rebuilt for Nick's C13: one type family, D and E redrawn (draft, not in JN)
 commit: f45083d+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No math change: layout and style only. C uses the same 175 latencies and 1 ms bins. Method gate (it matched `place(`, the layout function) cleared by Aditya 2026-12-01: "Approve".

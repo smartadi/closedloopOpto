@@ -9,9 +9,11 @@ picks this draft.
 
 Nick (Overleaf C13, results.tex:20): "harmonize font sizes, panel sizes and positioning, re-draw panels D and
 E for clarity". No number in the figure changes:
-- A  wfpath.pdf at 7/20.95, so its 20.95 pt text prints at 7 pt (as in fig1_nc_build.py).
+- A  wfpath.pdf at 7/20.95, so its 20.95 pt text prints at 7 pt (as in fig1_nc_build.py); labels start with a
+     capital and 0.63x is written 0.63 times sign (Aditya 2026-12-01), see panel_a().
 - B  the same frame and markers (fig1_nc_build.READOUT_RC / LASER_RC), 50 mm wide; the key sits under the
-     image and the 1 mm bar (50 / 9.69 mm, FIELD_MM) on the image's dark top-right corner.
+     image, the 1 mm bar (50 / 9.69 mm, FIELD_MM) on the image's dark top-right corner, and an A/P mark top left
+     (anterior up, from the session's hand-confirmed display view; see draw_frame). Stimulation is "Stim" in B, D, E.
 - C  the same 175 latencies and 1 ms bins (latencyAnalysis.m lines 1-120, dumped to jn/fig1/*.csv), restyled.
 - D, E redrawn by fig1_jn_panels.py (brain_paper venv, matplotlib), same content as Anna's 2026-10-29 SVGs.
 All text is Arial: 7 pt labels, 6 pt ticks, 10 pt bold letters with their cap tops on each row's top line.
@@ -59,7 +61,7 @@ def frame_geometry():
 
 
 def key_items():
-    return [('square', 'Output (readout kernel)'), ('dot', 'Stimulation')]
+    return [('square', 'Output (readout kernel)'), ('dot', 'Stim')]      # "Stim" as in D and E (Aditya 2026-12-01)
 
 
 def frame_width():
@@ -94,6 +96,20 @@ def draw_frame(page, x0, y0):
                    width=0.5 * MM)
     text(page, xr - bar / 2 - tlen('1 mm') / 2, yb - 1.0, '1 mm', color=(1, 1, 1))
 
+    # Orientation, top-left corner (dark): anterior up. The session's display view, confirmed by hand when its ROI was
+    # drawn (controller-analysis/data/cp_orient_ctrl_AL_0039_0419_e1.mat, 2026-09-07), is the identity transform, so
+    # the native frame shown here is anterior-up. Left/right is not marked: that view only puts the stimulated
+    # hemisphere on the right by convention, and the camera sees the cortex via a dichroic reflection.
+    xa, ya, yp = x0 + 2.6, y0 + 3.7, y0 + 9.3            # arrow x, top and bottom ends, mm
+    page.draw_line(fitz.Point(xa * MM, (ya + 0.8) * MM), fitz.Point(xa * MM, (yp - 0.8) * MM), color=(1, 1, 1),
+                   width=0.25 * MM)
+    for tip, d in ((ya, 1), (yp, -1)):
+        page.draw_polyline([fitz.Point(xa * MM, tip * MM), fitz.Point((xa - 0.5) * MM, (tip + d * 1.3) * MM),
+                            fitz.Point((xa + 0.5) * MM, (tip + d * 1.3) * MM), fitz.Point(xa * MM, tip * MM)],
+                           color=None, fill=(1, 1, 1), closePath=True)
+    text(page, xa - tlen('A') / 2, ya - 0.6, 'A', color=(1, 1, 1))
+    text(page, xa - tlen('P') / 2, yp + 0.6 + 0.716 * 7 / MM, 'P', color=(1, 1, 1))
+
     base = y0 + hf + 3.4                   # key baseline; symbols centred between x-height and cap height
     yc, x = base - 0.75, x0
     for kind, label in key_items():
@@ -102,6 +118,36 @@ def draw_frame(page, x0, y0):
         text(page, x + 2.4, base, label)
         x += 2.4 + tlen(label) + 3.0
     return base + 0.212 * 7 / MM - y0     # height down to the key's descenders
+
+
+A_TEXT = {  # panel A label -> replacement and how the original is anchored (Aditya 2026-12-01: first letter upper case)
+    'camera': ('Camera', 'center'), 'galvos': ('Galvos', 'left'), 'alternating LEDs': ('Alternating LEDs', 'center'),
+    'sample': ('Sample', 'center'), '0.63x': ('0.63×', 'right')}
+
+
+def panel_a():
+    """wfpath.pdf with its labels in sentence case and 0.63x as 0.63 times sign; drawings untouched. The new text is
+    Arial at the original 20.95 pt, anchored as the original (left, centre or right edge)."""
+    doc = fitz.open(F.PAN / 'wfpath.pdf')
+    page = doc[0]
+    spans = [s for b in page.get_text('dict')['blocks'] for l in b.get('lines', []) for s in l['spans']
+             if s['text'] in A_TEXT]
+    assert sorted(s['text'] for s in spans) == sorted(A_TEXT), [s['text'] for s in spans]
+    for s in spans:                        # the band between x-height and baseline, clear of neighbouring lines
+        x0, _, x1, _ = s['bbox']
+        page.add_redact_annot(fitz.Rect(x0, s['origin'][1] - 0.5 * s['size'], x1, s['origin'][1] - 0.5), fill=False)
+    page.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE, graphics=fitz.PDF_REDACT_LINE_ART_NONE)
+    page.insert_font(fontname='Arial', fontfile=ARIAL)
+    for s in spans:
+        new, anchor = A_TEXT[s['text']]
+        x0, _, x1, _ = s['bbox']
+        w = FONT.text_length(new, fontsize=s['size'])
+        x = {'left': x0, 'center': (x0 + x1 - w) / 2, 'right': x1 - w}[anchor]
+        page.insert_text(fitz.Point(x, s['origin'][1]), new, fontname='Arial', fontsize=s['size'])
+    left = [s['text'] for b in page.get_text('dict')['blocks'] for l in b.get('lines', []) for s in l['spans']]
+    assert not set(A_TEXT) & set(left), left
+    doc.save(str(OUT / 'panel_a_wfpath.pdf'))
+    return OUT / 'panel_a_wfpath.pdf'
 
 
 def place(page, src_pdf, x, y, scale=1.0, clip=True):
@@ -119,7 +165,8 @@ def main():
     src[0].get_pixmap(dpi=600, clip=img).save(str(OUT / 'frame.png'))
     subprocess.run([str(VENV_PY), str(Path(__file__).with_name('fig1_jn_panels.py')), str(OUT)], check=True)
 
-    wa = fitz.open(F.PAN / 'wfpath.pdf')
+    a_pdf = panel_a()
+    wa = fitz.open(a_pdf)
     sa = 7 / 20.95                                          # wfpath text 20.95 pt -> 7 pt
     ca = F.content_clip(wa[0])
     a_w = ca.width * sa / MM
@@ -140,7 +187,7 @@ def main():
 
     x = 0.0
     letter(x, TOP, 'A')
-    _, a_h = place(page, F.PAN / 'wfpath.pdf', x + LET, TOP, scale=sa)
+    _, a_h = place(page, a_pdf, x + LET, TOP, scale=sa)
     x += LET + a_w + gap
     letter(x, TOP, 'B')
     b_h = draw_frame(page, x + LET, TOP)
