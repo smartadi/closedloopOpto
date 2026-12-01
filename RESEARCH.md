@@ -16,6 +16,17 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-01-i · JN Methods consistency audit; repair list and a shorter Brain-state measures sample
+commit: e6fd5cd+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change; nothing applied to JN. Aditya: "seems like methods sections dont have conssitency , lets repair it, also need to improve writing on mehotds and maybe shorten it".
+**Did/Found:**
+- Read all of methods.tex at GitHub b5d2530 (683 lines, 8,414 words, 765 in \ai{}). List in `paper/_jn_ai_preview/jn_methods_repair_2026-12-01.md` (local, untracked like the other previews).
+- Wrong against current figures: Fig 2G still [-1,0) s and 2-4 Hz (moved to [-2,0) s and 1-4 Hz, L-2026-11-14-b); relative power "2-4 Hz" in Fig 4 (1-4 Hz since L-2026-11-14-a); stimulus-free window -1.51 to -1.03 s now inside the 2G state window; Fig 4 letters of the old layout (GitHub Figure4.pdf has A-H; its caption lists only A, B, C, E, F, G); 4B described as two three-factor models (one four-state model, L-2026-11-24-b); no method for 4D and 4E; ridge predictor and mixed-model RR (lasso and session t-test, L-2026-11-22-f, L-2026-11-23-a); latency "200 cycles, Fig 1F" (175 cycles, median 29 ms, Fig 1C, D).
+- Notation: target level written y_ref and r, and the sine as a positive r with e = y + r~; A has five meanings (dynamics, sine amplitude, measured response, Actual, CL-OL slope difference); e is both tracking error and impulse variability; r is also the CL/OL ratio. Names: "reference" 22 times and "setpoint" 4 times for the target level; "Mice 3e and 4" against "Mouse 1e" elsewhere; three names for the face video; three for absolute power.
+- Sample rewrite of Brain-state measures: 853 to 655 words; applied to a scratch JN worktree at origin/main, latexmk gives 45 pages, 0 errors, no undefined references or citations. Proposed per-section targets total 6,810 words (19% shorter), summed by script.
+**State:** List and sample sent; JN unchanged. Most of Methods is unmarked text, so a full rewrite would put nearly all of it in \ai{}.
+**Resume:** Aditya picks trim in place (~6,800 words) or trim plus a supplementary Methods; then rewrite the other subsections the same way. Re-run the "fewer than 30 trials" check on the four-state 4B model before keeping that clause. Supplement caption 174-181 (f4_exemplars) still says relative 2-4 Hz.
+
 ### L-2026-12-01-h · Citations for absolute 1-4 Hz power as cortical synchronization
 commit: 869b6b6+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No math change; no file in JN changed. Aditya: "i want abs power to represent synchronized brain state, which is seen in mamals when they are drowsy, and reltative power as something seen(origin unknown to me)"; then "that kenneth harris paper here maybe".
