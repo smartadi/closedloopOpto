@@ -49,6 +49,11 @@ for k = 1:length(fields)
          mouse.(fields{k}).data.pwcDfk_l(:,35*6+1:end)];
     rmse_NC = sqrt(mean(dev_NC.^2, 1));
     rmse_WC = sqrt(mean(dev_WC.^2, 1));
+    % Display only (2026-11-30): dev is 0 outside the stimulus window by construction (the trace minus
+    % itself), so these samples carry no error. Drawn as 0 they made a flat line plus a vertical jump at
+    % onset and offset; NaN leaves them blank. No value inside the window changes.
+    outWin = [1:35*3, 35*6+1:numel(rmse_NC)];
+    rmse_NC(outWin) = NaN;  rmse_WC(outWin) = NaN;
     Error_nc = [Error_nc; sqrt(mean(mouse.(fields{k}).data.error_nc.^2, 1))]; %#ok<AGROW>
     Error_wc = [Error_wc; sqrt(mean(mouse.(fields{k}).data.error_wc.^2, 1))]; %#ok<AGROW>
     faintMax = max([faintMax, rmse_NC, rmse_WC]);
@@ -66,7 +71,7 @@ hold(ax_H, 'off');
 
 % Legend removed (2026-09-30, user): OL/CL colour is established on panels A-C and
 % stated in the caption, so the in-panel key only cost plot area at 3.4 cm.
-paperAxes(ax_H, 'XLength',0.5, 'YLength',1, 'XLabel','500 ms', 'YLabel','RMSE dF/F');
+paperAxes(ax_H, 'XLength',0.5, 'YLength',1, 'XLabel','500 ms', 'YLabel','1% \DeltaF/F');   % value on the bar (2026-11-30); was 'RMSE dF/F', no number
 title(ax_H, 'Trial-averaged tracking error', ...
     'FontSize', 6, 'FontWeight', 'bold', 'Color', 'k');    % user, 2026-10-10
 % Line-weight key (user 2026-10-10): thin = one session, bold = mean of sessions. Drawn in

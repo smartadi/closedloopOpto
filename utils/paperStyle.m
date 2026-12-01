@@ -121,6 +121,8 @@ PS.f2h   = 3.3;                                      % Fig-2 panel height (cm) =
 
 % --- axes defaults (for setPaperDefaults) ---
 PS.ax_box     = 'off';
+PS.f3_var_x0   = -3.6;     % Fig 3D + 3E left x-limit (2026-11-30): traces start at -3 s, so the corner scale
+                           % bar and its label sit in a 0.6 s gap instead of on the traces (3D's did)
 PS.f3_var_ylim = [0 11];   % Fig 3D + 3F share ONE variance y-range (user 2026-10-10: side by side,
                            % clipped from [-2 12] to the data: single session 0.9-10.4, cross-session 3.0-9.2)
 PS.ax_tickdir = 'out';

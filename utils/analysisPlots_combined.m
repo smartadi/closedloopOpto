@@ -86,7 +86,7 @@ text(ax_A, -0.1, 8, '1 mW', 'Color', colInpOL, ...
     'HorizontalAlignment','right', 'VerticalAlignment','middle', 'Clipping','off');
 uistack(findobj(ax_A,'Type','line'), 'top');
 hold(ax_A, 'off');
-paperAxes(ax_A, 'XLength', 1, 'YLength', 3, 'XLabel', '1 s', 'YLabel', '3% dF/F');
+paperAxes(ax_A, 'XLength', 1, 'YLength', 3, 'XLabel', '1 s', 'YLabel', '3% \DeltaF/F');   % ΔF/F as in 3D/3E (2026-11-30)
 % Per-trial RMSE over 0..dur (user 2026-10-10) -- the same quantity as panel E (data.er_*Dfk).
 text(ax_A, dur+0.15, -9.5, sprintf('RMSE %.2f', data.er_ncDfk(trial)), 'Color', colOL, ...
     'HorizontalAlignment','left', 'VerticalAlignment','bottom', 'Clipping','off');
@@ -157,7 +157,7 @@ ylim(ax_C, [-10 10]); xlim(ax_C, [-3 dur+3]);
 addStimPatch(ax_C, x1, x2);
 uistack(findobj(ax_C,'Type','line'), 'top');
 hold(ax_C, 'off');
-paperAxes(ax_C, 'XLength', 1, 'YLength', 3, 'XLabel', '1 s', 'YLabel', '3% dF/F');
+paperAxes(ax_C, 'XLength', 1, 'YLength', 3, 'XLabel', '1 s', 'YLabel', '3% \DeltaF/F');
 text(ax_C, dur+0.15, -9.5, sprintf('RMSE %.2f', sqrt(mean((nc_avg(iStimP)-d.ref).^2))), 'Color', colOL, ...
     'HorizontalAlignment','left', 'VerticalAlignment','bottom', 'Clipping','off');
 
@@ -241,11 +241,12 @@ nc_var = var(pncDfk);
 wc_var = var(pwcDfk);
 
 hold(ax_var, 'on');
-plot(ax_var, Tp, nc_var, 'Color', colOL, 'LineWidth', PS.lw_mean);
-plot(ax_var, Tp, wc_var, 'Color', colCL, 'LineWidth', PS.lw_mean);
+keepD = Tp >= -3;   % traces from -3 s as before; the axis starts at PS.f3_var_x0 so the scale bar has its own gap
+plot(ax_var, Tp(keepD), nc_var(keepD), 'Color', colOL, 'LineWidth', PS.lw_mean);
+plot(ax_var, Tp(keepD), wc_var(keepD), 'Color', colCL, 'LineWidth', PS.lw_mean);
 xline(ax_var, 0,   'LineWidth', PS.lw_zero, 'HandleVisibility','off');
 xline(ax_var, dur, 'LineWidth', PS.lw_zero, 'HandleVisibility','off');
-ylim(ax_var, PS.f3_var_ylim); xlim(ax_var, [-3 dur+3]);
+ylim(ax_var, PS.f3_var_ylim); xlim(ax_var, [PS.f3_var_x0 dur+3]);
 addStimPatch(ax_var, x1, x2);
 uistack(findobj(ax_var,'Type','line'), 'top');
 hold(ax_var, 'off');
@@ -295,7 +296,7 @@ text(ax_mse, -0.12, 0.74, 'Trial RMSE', ...   % raised above the y scale-bar lab
     'Color','k', 'Clipping','off');
 % y scale bar (reviewer 2026-10-12, user: "add a scale bar") -- the panel had no y scale at all,
 % so the RMSE distributions could not be read; matches the scale-bar style of panels A-D.
-paperAxes(ax_mse, 'XLength', 0, 'YLength', 1, 'XLabel', '', 'YLabel', '1% dF/F');
+paperAxes(ax_mse, 'XLength', 0, 'YLength', 1, 'XLabel', '', 'YLabel', '1% \DeltaF/F');
 
 paperExport(fig_E, 'paper/images/figure3/panel_E.pdf');
 

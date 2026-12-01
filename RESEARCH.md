@@ -16,6 +16,19 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-11-30-i · JN Figs 1 and 3: Fig 1 at 17.6 cm with caption A-E and n = 175; Fig 3 labels, 3G edges, 3D/3E bar gap
+commit: 290a5b2+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change. 3G's masking is a display fix that makes the panel match the approved RMSE window (error defined in 0-3 s only); no value inside the window moves.
+**Did/Found:**
+- `analysisPlots_combined.m`: 3A, 3B, 3F scale labels say ΔF/F (were dF/F). 3D draws from -3 s as before but the axis starts at `PS.f3_var_x0` = -3.6 s (new in `paperStyle.m`), so the corner bar and its label sit in a 0.6 s gap instead of on the traces. `variance_mse.m` 3E uses the same x-range, so D and E still line up.
+- `step_response.m` 3G: bar label "1% ΔF/F" (was "RMSE dF/F", no value; YLength is 1). Session traces are NaN outside samples 106-210, where dev is the trace minus itself (0 by construction), so the flat 0 lines and the vertical jumps at onset and offset are gone (211 samples blanked per trace).
+- Rerun with `PAPER_FINAL` on (`load_sessions` full load from the local caches, then the 3E and 3G sections). Example session m10 = AL_0039 2025-04-19 e1. Every page size is unchanged. The numbers printed in the panels are unchanged (RMSE 2.64, 1.71, 1.38, 1.23); 3H and 3I were not rerun. Pixel diff against the 11-03 panels: A 1.67 %, B 0.82 %, F 0.46 % (labels), C 0.71 % (title re-render only), D 15.0 % and E 9.8 % (x-range), G 1.8 %. No `[lab check]` problem.
+- New `controller-analysis/fig3_jn_swap.jsx`: replaces each embedded panel in `jn/Figure3.ai` (a clipped group whose clip path is the page at scale 1) with a link to the current file at the same top-left, and re-places the linked panel_A. Saves `Figure3.ai` and `Figure3.pdf`. `sls_audit_pdf.py`: 17.60 x 9.27 cm, 0 required. Backups in `jn/_before_2026-11-30b/`.
+- Fig 1: the 11-05 build (17.60 cm, 0 required) copied to JN, content unchanged. Its latency histogram holds 175 cycles: the [LAT-JN] run (2026-11-02) printed n = 175, and the panel's bar areas sum to 175.0 at 1 ms x 1 count.
+- JN (Closedloop_edit) chain on 38ac9f4, all local: e810677 Fig 2 → 1cf27bf Figs 1 and 3 (images only) → 283eb74 Results text → 2744408 captions 2A/2D/4D/6K → dc2a57c captions: Fig 1 lettered A-E (old B line kept as a comment; C = latency, `\ai{175}`), 3G's sentence now says the traces stop at the window edges. Scratch build of dc2a57c: 44 pages, no errors, no undefined references, no overfull boxes. c45f740 and eef6a53 are superseded by 283eb74 and 2744408 (same diffs).
+**State:** Nothing pushed to JN. Text references to Fig 1 letters are still the old ones: results 21 "1B,C", results 40 "1F", discussion 49 "1F", methods 100 "1F" and "200 loop cycles". Aditya edits those. NC's Fig 3 changes only if it links these panel files and is re-exported.
+**Resume:** Push JN when Aditya says which commits. Nick C13 (Fig 1 restyle, D and E redraw) is still open.
+
 ### L-2026-11-30-h · Audit of the JN figures as included (no files changed)
 commit: e876ccf+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 **Did/Found:** Ran `sls_audit_pdf.py` on every PDF JN includes and looked at each at 150-300 dpi.

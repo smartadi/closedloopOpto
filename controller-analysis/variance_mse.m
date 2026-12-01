@@ -46,7 +46,7 @@ plot(ax_var, tp, Mean_var_wc, 'Color',PS.col_cl, 'LineWidth', 1.5);
 xline(ax_var, 0,   'LineWidth', 0.75, 'HandleVisibility','off');
 xline(ax_var, dur, 'LineWidth', 0.75, 'HandleVisibility','off');
 ylim(ax_var, PS.f3_var_ylim);   % shared with panel_D (paperStyle)
-xlim(ax_var, [-3 dur+3]);
+xlim(ax_var, [PS.f3_var_x0 dur+3]);   % same x-range as panel_D (tp starts at -3 s)
 addStimPatch(ax_var, 0, dur);
 uistack(findobj(ax_var,'Type','line'), 'top');
 hold(ax_var, 'off');
