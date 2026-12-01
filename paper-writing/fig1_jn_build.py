@@ -3,9 +3,9 @@ one letter grid, D and E redrawn.
 
     py -3 paper-writing/fig1_jn_build.py
 
-Writes paper/figures_final/jn/Figure1_c13_draft.pdf (+ .png) and the panels in jn/fig1_c13/. It does not touch
-jn/Figure1.pdf (the 11-05 build from fig1_nc_build.py jn), which stays the figure JN includes until Aditya
-picks this draft.
+Writes paper/figures_final/jn/Figure1.pdf (+ .png), the figure JN includes, and the panels in jn/fig1_c13/.
+Aditya picked this layout on 2026-12-01 ("Replace it"); the 11-05 build from fig1_nc_build.py jn is in
+jn/_before_2026-12-01/.
 
 Nick (Overleaf C13, results.tex:20): "harmonize font sizes, panel sizes and positioning, re-draw panels D and
 E for clarity". No number in the figure changes:
@@ -29,7 +29,7 @@ import fig1_nc_build as F  # noqa: E402
 
 ROOT = F.ROOT
 OUT = F.FINAL / 'jn' / 'fig1_c13'
-PDF = F.FINAL / 'jn' / 'Figure1_c13_draft.pdf'
+PDF = F.FINAL / 'jn' / 'Figure1.pdf'
 VENV_PY = ROOT / '.venv' / 'Scripts' / 'python.exe'
 ARIAL, ARIAL_BD = r'C:\Windows\Fonts\arial.ttf', r'C:\Windows\Fonts\arialbd.ttf'
 MM = F.MM                                  # pt per mm
@@ -201,7 +201,8 @@ def main():
     letter(LET + D_W + GAP2, y2, 'E')
     place(page, OUT / 'panel_e_loop.pdf', LET + D_W + GAP2 + LET, y2, clip=False)
 
-    doc.save(str(PDF), garbage=3, deflate=True)
+    doc.subset_fonts()                     # insert_font embeds whole Arial files; keep only the glyphs used
+    doc.save(str(PDF), garbage=4, deflate=True)
     page.get_pixmap(dpi=300).save(str(PDF.with_suffix('.png')))
     print(f'[fig1 jn c13] A {a_w:.2f} x {a_h:.2f}, B {b_w:.2f} x {b_h:.2f}, C {c_w:.2f} x {c_h:.2f} mm; '
           f'row-1 gap {gap:.2f} mm; page {W:.1f} x {y2 + DE_H + 0.5:.2f} mm -> {PDF.name}')

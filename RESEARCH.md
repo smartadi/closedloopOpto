@@ -16,6 +16,17 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-01-d · JN Figure 1 replaced by the C13 layout (JN commit bc84bcd, not pushed)
+commit: cf03150+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change. Aditya 2026-12-01: "Replace it".
+**Did/Found:**
+- `fig1_jn_build.py` now writes `paper/figures_final/jn/Figure1.pdf` (+ .png); the 11-05 build is in `jn/_before_2026-12-01/`. It now subsets fonts before saving: `insert_font` had embedded whole Arial files, so the draft was 1.96 MB; the final is 0.32 MB (old figure 0.64 MB). Its 150 dpi render is pixel-identical to the draft. `sls_audit_pdf.py`: 0 required, 6/7/10 pt.
+- `fig1_nc_build.py jn` now writes `jn/fig1/Figure1_old_layout.pdf`, so a rerun cannot overwrite the new figure. NC and jnlab outputs are unchanged. `paper-writing/CLAUDE.md` names the new Fig 1 chain.
+- JN (`Closedloop_edit`): `images/Figure1.pdf` committed as bc84bcd directly on origin/main 3bddd77, with the held Results commit re-picked on top (7410106; tree equals the old e7e80f1 plus the image, backup branch `backup/jn-before-fig1-2026-12-01`). bc84bcd changes no .tex, so it can go up alone (figures-only pull rule).
+- The Fig 1 caption in JN still says "The bracket on the trigger trace" (D now has a double arrow) and does not mention the A/P mark or the scale bar; suggested wording is in `paper/_jn_ai_preview/fig1_c13_text_2026-12-01.md`.
+**State:** jn/Figure1.pdf is the C13 layout; JN has it committed locally, nothing pushed.
+**Resume:** On Aditya's OK, push only bc84bcd (`git push origin bc84bcd:main`); the Results commit stays local until he says. He edits the caption and the Methods notation on Overleaf.
+
 ### L-2026-12-01-c · JN Fig 1 C13 draft: median and range in D, Stim naming, A in sentence case, A/P on B
 commit: ac6a4d3+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No method change. Aditya 2026-12-01: "fix open problems: 1) keep e = y-r and keep it consistent across paper 2) write median latency and spread 3) make the naming consistent to Stim 4) add orientation marks to B, repair A to first letter upper case, its ok E does not need delay block". The median is his choice; the spread is the range (min to max) of the same 175 latencies, my reading of "spread", already printed by the dump.
