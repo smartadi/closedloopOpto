@@ -16,6 +16,15 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-01-a · JN push: Figs 1-3 and their captions on GitHub; Results text held
+commit: 283286b+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change. No figure or number changed; this entry only records which JN commits went to GitHub.
+**Did/Found:**
+- Aditya: "push all except results text". The Results commit (283eb74) sat between the figure and caption commits, so it moved to the top of the chain. It also rewrote the Fig 4 caption (letters D-H, lasso weights with 136 of 408 pixels, 4B window), and the 4D band wording from the captions commit edits a line that exists only after that rewrite. That wording moved into the Results commit. The final text equals the old chain (`git diff dc2a57c e7e80f1` empty). Backup branch `backup/jn-before-reorder-2026-12-01` at dc2a57c.
+- Pushed 38ac9f4..3bddd77 to smartadi/Closedloop main: e810677 Fig 2, 1cf27bf Figs 1 and 3 (images), a191390 captions 2A/2D/6K, 3bddd77 captions Fig 1 A-E with n = 175 and 3G. Scratch build of 3bddd77: 45 pages, no errors, no undefined references or citations.
+**State:** JN on GitHub = 3bddd77. Local only: e7e80f1 (Results body text, Fig 2G caption window "2 s", Fig 4 caption B and D-H). The Fig 4 caption on GitHub is still the old one: lines A-C and E-G, no D or E for the residual-power panels, and "ridge weights" where the panel shows lasso weights.
+**Resume:** Aditya pulls GitHub into Overleaf, re-exports Nick's comments and compares them with the before-pull export. e7e80f1 waits for his word. The Fig 1 letter references in the text are his to edit.
+
 ### L-2026-11-30-i · JN Figs 1 and 3: Fig 1 at 17.6 cm with caption A-E and n = 175; Fig 3 labels, 3G edges, 3D/3E bar gap
 commit: 290a5b2+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No math change. 3G's masking is a display fix that makes the panel match the approved RMSE window (error defined in 0-3 s only); no value inside the window moves.
