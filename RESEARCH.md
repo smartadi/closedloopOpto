@@ -16,6 +16,17 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-01-g · Arieli 1996 and Shimaoka 2019 checked against the absolute-power sentence
+commit: 7296f52+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change; no file in JN changed. Aditya: "in results help me analyze these citations first" (his new Overleaf sentence; same claim as held Results L197 and Methods L482).
+**Did/Found:**
+- DOIs 10.1126/science.273.5283.1868 and 10.7554/eLife.43533 checked on Crossref: title, authors, volume, pages and year match refs.bib.
+- Arieli 1996, read from the Aertsen lab HTML copy (full article text) and the PubMed abstract: 6 anesthetized, paralyzed cats, areas 17/18, voltage-sensitive dye with LFP and units, drifting gratings, 35 sessions x 34 trials. Single-trial responses were predicted by linear summation of the average response and the ongoing pattern at onset; the authors call the linear model a first approximation. No measure of the amplitude or power of ongoing activity.
+- Shimaoka 2019, full text from Europe PMC (PMC6510533): head-fixed mice doing a visual task, widefield GCaMP6s and VSFP over both hemispheres. High bilateral ongoing activity raised the offset of the contrast-response curve (p = 0.0009, n = 7 mice) without a significant change in scale, in all visual areas. An additive model explained 58 +- 3% of trial-by-trial variance in PM against 12 +- 4% for the visual response alone. Bilateral activity carried most of the signal power at all frequencies. Offsets looked larger in the synchronized state because ongoing activity reached higher levels there: the paper says fast fluctuations, not state, set the size of the additive effect.
+- Fit: both support "ongoing activity adds to the (sensory-evoked) response". Neither tests optogenetic input or uses band power; "absolute power measures amplitude" is a definition and needs no citation. For our responses the evidence is our own Fig 2G control. The sentence also says relative power is "regardless of amplitude" next to rho = 0.61 with absolute power (source: L273 here, median 0.610, range 0.380-0.803, 15 sessions).
+**State:** Analysis and a suggested rewrite given in chat; Aditya edits on Overleaf.
+**Resume:** Same scoping for Methods L482 ("add to an evoked response").
+
 ### L-2026-12-01-f · One list of every open JN text edit; what Nick is likely to flag in Fig 2
 commit: e39b4e6+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No math change; nothing applied to JN. Aditya: "lets extrapolate based on nicks comments what he might flag from figure 2 afterwards, also give me all the text edits needed".
