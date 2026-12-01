@@ -16,6 +16,19 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-11-30-g · JN Fig 2A: SEM band on the lowest amplitude too; captions 2A, 2D, 4D, 6K fixed in the JN repo
+commit: 657d475+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+Math approved by Aditya 2026-11-30: "add shading to lowest amp as well, then fix caption too, main text ill edit meself" (extends L-2026-11-30-f: same SEM definition, now on the lowest and highest drawn amplitude).
+**Did/Found:**
+- `trace_overlay.m`: 'sem' band on 0 and 1.43 mW (n = 196, 82; largest half-width 0.471 and 0.730 %ΔF/F). Opacity per band, alpha = min(1, 0.15/(1-g)), so both print as the same light grey (0.85); at a fixed 0.20 the 0 mW band (grey 0.78) was almost white. Display only.
+- Rerun from the cached Mouse 1b data (`run_fig2A.m` now sets `paperRoot`, which `load_experiments.m:36` normally sets), `fig2_jn_panels`, crop, B-G restored from the backup (byte-identical, asserted), Illustrator build: `jn/Figure2.pdf` 17.60 x 6.40 cm, `sls_audit_pdf.py` 0 required.
+- JN (Closedloop_edit) rebuilt as three local commits on 38ac9f4: e810677 (only `images/Figure2.pdf`), c45f740 (the Results text commit, replayed; it differs from 18af470 only in that figure), eef6a53 (captions). The old 98f4fbc/18af470 are superseded.
+- Captions, after checking the code: 2A, ±1 SEM at 0 and 1.43 mW with n, bracket for the fit window (Nick's comment anchor "Trial-averaged $\Delta F/F$" kept word for word); 2D, the IQR is over 200 values per session (`imp_tf_cv_session.m:119,139-140`, each split fitted and tested both ways); 4D, only the during-stimulation ratio has a band (`fig4_paper_panels.py:342`); 6K, names its band as 5F does (`ctrl_mpc_sine_panels.m:74-76`). New wording in `\ai{}`.
+- Scratch build of eef6a53: 44 pages, no errors, no undefined references, no overfull boxes.
+- Other SD/CI/IQR panels unchanged (no answer to switch them).
+**State:** JN main 3 commits ahead of origin, not pushed. Main text (C16, C17) is Aditya's to edit on Overleaf.
+**Resume:** push e810677 alone first (`git push origin e810677:main`), with Aditya's OK.
+
 ### L-2026-11-30-f · JN Fig 2A: ±1 SEM on the top amplitude, fit window as a bracket; error-bar audit of the other figures
 commit: 6cb9b25+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 Math approved by Aditya 2026-11-30: "traces are getting too polulating lets do shadin only on the highest amp, remove the modelfit window add a bracket at bottom of figre, make sure eror bars are mean +- sem" (method block in chat: band = ȳ(t) ± SD(t)/√n_a, n_a = trials at amplitude a; he narrowed it from five traces to the top amplitude).

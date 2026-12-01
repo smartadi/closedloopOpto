@@ -43,13 +43,14 @@ fitwin_band    = isequal(TO_FITWIN, true) || strcmp(string(TO_FITWIN), "band");
 fitwin_bracket = strcmp(string(TO_FITWIN), "bracket");
 
 % Pass 1: error band, drawn first so the mean traces sit on top. Faint fill only, no outline.
-%   'sem': +/-1 SEM across trials, on the highest drawn amplitude only (Aditya 2026-11-30: "traces are
-%          getting too populating"). The SEM is the uncertainty of the mean trace the panel shows.
+%   'sem': +/-1 SEM across trials, on the lowest and highest drawn amplitude (Aditya 2026-11-30: "traces are
+%          getting too populating", top only; then "add shading to lowest amp as well"). The SEM is the
+%          uncertainty of the mean trace the panel shows.
 %   'sd' : +/-1 SD across trials on the lowest and highest drawn amplitude (the panel until 2026-11-30).
 tw = t_win(:).';
 drawIdx  = find(arrayfun(@(i) mod(i,2)==1 && ~isempty(imp3.dfImp{i}), 1:length(uAmp3)));
 switch TO_BAND
-    case 'sem', shadeIdx = drawIdx(end);  band_alpha = 0.20;
+    case 'sem', shadeIdx = unique([drawIdx(1) drawIdx(end)]);  band_alpha = 0.20;
     case 'sd',  shadeIdx = unique([drawIdx(1) drawIdx(end)]);  band_alpha = 0.08;
     otherwise, error('trace_overlay: TO_BAND must be ''sem'' or ''sd''');
 end
@@ -63,8 +64,11 @@ for i = shadeIdx
         upper(TO_BAND), uAmp3(i)/3, n_i, max(e_i));
     g_i = min(1-0.1*i, 0.78);                   % cap lightest (0 mW) so its swatch shows on white
     col_i = [g_i g_i g_i];
+    a_i = band_alpha;
+    if strcmp(TO_BAND, 'sem'), a_i = min(1, 0.15 / (1 - g_i)); end   % same light grey (0.85) for both bands:
+    % at a fixed alpha the 0 mW band (grey 0.78) printed almost white
     fill([tw fliplr(tw)], [mu_i+e_i fliplr(mu_i-e_i)], col_i, ...
-        'FaceAlpha', band_alpha, 'EdgeColor', 'none', 'HandleVisibility', 'off');
+        'FaceAlpha', a_i, 'EdgeColor', 'none', 'HandleVisibility', 'off');
 end
 for i = drawIdx, fprintf('[trace_overlay] %.2f mW: n = %d trials\n', uAmp3(i)/3, size(imp3.dfImp{i}, 1)); end
 

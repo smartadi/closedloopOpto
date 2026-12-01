@@ -271,8 +271,8 @@ drift to be "unified"; do not reconcile them.
 - Line widths (rule book §4): axes 0.5 pt, mean = fit = 1.0 pt, individual trials 0.4 pt,
   ref 0.75 pt, error bars 0.5 pt
 - Shading: ±std for single-session traces; ±SEM for cross-session means.
-  Exception (Aditya 2026-11-30, Nick's review): Fig 2A shows ±1 SEM across trials on the top amplitude only
-  (`trace_overlay.m` `TO_BAND='sem'`), and its fit window is a bracket, not a band.
+  Exception (Aditya 2026-11-30, Nick's review): Fig 2A shows ±1 SEM across trials on the lowest and highest
+  amplitude only (`trace_overlay.m` `TO_BAND='sem'`), and its fit window is a bracket, not a band.
 - Legend: `ItemTokenSize [6 6]`
 - Helper: `paperFig(w, h)` for figure creation; `paperStyle()` for style constants
 - Export: `exportgraphics(..., 'ContentType', 'vector')` for line-art; 300 dpi PNG for heatmaps
