@@ -16,6 +16,18 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-01-j · Review session's Results pass: Fig 2 power definitions drafted, its open numbers checked
+commit: 340ef0e+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change; nothing applied to JN. The brain_paper writing review session (relaying Aditya: "send message to other brain paper session and see if we can make any further adjustments") left Results L91-93 to this session and listed six open numbers.
+**Did/Found:**
+- L91-93 drafted in `paper/_jn_ai_preview/fig4_state_power_text_2026-12-01.md`: absolute 1-4 Hz power as cortical synchronization, relative power as measured, Hz instead of "a few frequency bins", rho with total power 0.97 and 0.28 pooled (0.95-0.98, 0.17-0.32 within sessions) from `imp_relabs_exemplars.m` (L-2026-11-23-d).
+- Read today in MATLAB (batch; the MCP call returned an internal error), `controller-analysis/data/ctrl_best_fixed_ol.mat` of 2026-11-05: median open-loop offset 1.482, best-fixed offset 0.307 %dF/F, c* 1.283. Results L152 (1.5), L154 (0.3) and Methods L223 (1.28) hold.
+- Fig 2: L70 slopes are in `load_experiments.m` order 5a, 5b, 1b, 3c (AL_0041 x2, AL_0033, AL_0048); L71 matches the 2026-10-13 seeded `imp_tf_cv` run (0.561/0.833/0.950/0.845, pooled 0.846); L76 matches the 10-12 swap recompute (0.69, diagonal 0.99, 0.12-0.97). NUMBERS.md 0.503 is the 10-10 run. No later Fig 2D/2E rerun is logged; not re-run today.
+- MPC, `paper-writing/STATS_TABLE.csv`: median per-trial RMSE PI 1.457, MPC 0.883; ratio of medians 0.606 (39% lower), median per-trial ratio 0.682 (32% lower). "about 40%" is the ratio of medians.
+- The pass has one clause-joining semicolon (Fig 4 caption B). Not checked: astrom1995pid (book).
+**State:** Answers sent to the review session; JN unchanged.
+**Resume:** Aditya: root CLAUDE.md still locks Fig 2 at [-1,0) s and 2-4 Hz (his 11-14 decision is [-2,0) s, 1-4 Hz); update only on his word. Methods shortening choice still open (L-2026-12-01-i).
+
 ### L-2026-12-01-i · JN Methods consistency audit; repair list and a shorter Brain-state measures sample
 commit: e6fd5cd+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No math change; nothing applied to JN. Aditya: "seems like methods sections dont have conssitency , lets repair it, also need to improve writing on mehotds and maybe shorten it".
