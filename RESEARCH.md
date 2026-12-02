@@ -16,6 +16,19 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-02-f · JN: Aditya's MPC section and Fig 6 caption applied, Fig 5 and MPC pushed
+commit: JN 508bc2e + this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change. Aditya, on the MPC editor: "i edited the primary text not the numbers reporting, ill do it on the main text on overlear, make thiese aditya tags and push to overleaf".
+**Did/Found:**
+- `results.tex` lines 379-424 replaced by his text (now 379-433). He rewrote paragraphs 1 and 2. Paragraphs 3 and 4 and the Fig 6 float are my proposal as sent. All 42 `\ai` lines are `\aditya`. What he cut stays out ("The MPC's own model was fitted without any closed-loop trials", "All results in this section are descriptive simulations").
+- Mechanical fixes to his text, reported to him: "instantaenously", "incomning", "trils" and "stimulations changes" spelled right. "does not cannot anticipate" to "does not anticipate". "with a constraint the dynamics must follow the predictive model" gained "that" and its final period.
+- A wrong claim of mine, corrected before the push. I had drafted "the median ratio of MPC to PI RMSE was below 0.75 at every penalty on command changes that we tested". Panel 6G (`ctrl_mpc_direct_panels.m`) pools `_lowrd_noCL.mat` (λ 0 to 1) and `_noCL.mat`, which adds λ = 10. Median per-trial MPC/PI ratio: λ 0 0.677, 0.01 0.675, 0.03 0.680, 0.1 0.682, 1 0.730, 10 0.803. MPC lower on 107, 107, 107, 107, 105 and 102 of 108 trials. The 10-16 log line I used lists λ up to 1 only. The sentence now says "between 0.67 and 0.80".
+- Number sources in the section: STATS_TABLE 6_* (1.46, 0.88, 0.27 at λ = 1, 107/108, variance ratio 0.63 for the 37%, and 39% and 81% computed from 6_rmse_1-3) and 6s_* (3.00, 2.67, 56/57, 0.71, -2°, 2°, 71°). `controller-analysis/data/mpc_varx_supp_AL_0033_0226_e2.mat` (R² at 200 ms 0.408 / 0.367 / 0.098, at 486 ms 0.235 / 0.154). `stats_v2/poor_trials.py` on `_lam01_noCL.mat` (n = 27, 1.97, 0.21, 89%, see 2026-11-03). The λ sweep above.
+- latexmk: 45 pages, no errors, no undefined references. MPC text on pages 13-15, Fig 6 and its caption on page 16.
+- Fetched before pushing (GitHub main still 6938784), then pushed smartadi/Closedloop main 6938784..508bc2e: aa2bb37 (Fig 5 section, Figure5.pdf with 5C at SEM) and 508bc2e (MPC). His instruction: "push to overleaf".
+**State:** GitHub JN main is 508bc2e. Overleaf has not pulled it.
+**Resume:** Aditya pulls into Overleaf with a comment export before and after, then edits the MPC number sentences there. Open for him in the MPC text: "In each replay, a VARX fitted to the open loop trials from the whole session" has no verb and does not separate the simulated cortex (fitted to all trials) from the MPC's own model (spontaneous and open-loop data only). "which predicts the output from the past second of data, which uses 100 evenly distributed cortical sites" leaves out the laser input. "corrects instantaneously" sits beside a 29 ms median loop latency. 6D is still ± SD. Methods give λ = 0.1 but not that the perfect-prediction replay used λ = 1. Next: Discussion 40 and 49, then S3 at 1-4 Hz.
+
 ### L-2026-12-02-e · JN: Aditya's final Fig 5 section and caption applied, panel C at SEM
 commit: JN aa2bb37 + this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No math change. Aditya, on the whole-section editor: "do sem instead of sd in 5C, / rest i approve, put aditya tag and do this".
