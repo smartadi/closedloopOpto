@@ -16,6 +16,16 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-02-c · JN: Fig 4 caption and Methods commits pushed
+commit: 5ff569c+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change. Aditya: "before we do this i dont think the methods and figure 4 captions edits have been pushed to git overleaf".
+**Did/Found:**
+- Fetched smartadi/Closedloop first. GitHub had no Overleaf commit and no overleaf-* branch after 2f3cc8c (12-01 14:46), and d4f63ab already contains 2f3cc8c. Nothing to pull, so no rebase.
+- Pushed JN main d4f63ab..6938784: 10439e4 (Fig 4 caption, 22 lines) and 6938784 (Methods squared sensitivity, lasso offset numbers, "constant offset"). Same tree as the local build in L-2026-12-02-b: 45 pages, no errors, Fig 4 on page 10.
+- Started a headless re-run of `bilateral/sine_ff_across_sessions.m` with `EXPORT=false` (no panels written) for the Fig 5 text round. The script prints the preview lag change separately for OL to OL+p and CL to CL+p, and the Results sentence "5.7 samples on average (6 in the median)" does not say which pair it is. The result goes in the Fig 5 entry.
+**State:** GitHub JN main is 6938784. Overleaf has not pulled it.
+**Resume:** Aditya pulls into Overleaf with a comment export before and after. It is a text pull (caption and Methods), which he asked for. Next: Fig 5 Results text and caption, then the MPC section, then Discussion 40 and 49.
+
 ### L-2026-12-02-b · JN: Fig 4 caption cut so the float fits; Methods gets the squared sensitivity and the lasso offset numbers
 commit: eecf900+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No math change in the caption. The Methods sentences write out the squared-sensitivity reading approved in L-2026-12-02-a ("i approve this, uase aditya tag for all this approve and push"): S(f) = 1/[1 + H(f)C(f)], closed-loop residual S(f)d(f), P_CL/P_OL = |S(f)|^2. H(f) is the cortical response to the laser, since P is power in this section. Aditya: "on figure 4 the caption is too long and takling up the entire page with overflow causoing image to be displayed at end of document, i want caption to be shortened". Then, on the caption and Methods editor: "Approve both".
