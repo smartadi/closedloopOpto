@@ -117,7 +117,7 @@ Figure total width = 17 cm. Font = 6 pt bold. Line widths: 1.5 pt mean, 1.2 pt f
 
 | 5A | Fig5 | *(feedforward control system — illustrator)* | 6 × 4 | — | — | external; physical row 1 |
 | 5B | Fig5 | paper/figures_final/panels/figure5/sine_5B_single_trial_AL_0048_2026-07-14_1.pdf | 11.4 × 3.5 | vector | — | one representative trial per mode |
-| 5C | Fig5 | paper/figures_final/panels/figure5/sine_5C_trialavg_AL_0048_2026-07-14_1.pdf | 11.4 × 3.5 | vector | ±SD | trial average |
+| 5C | Fig5 | paper/figures_final/panels/figure5/sine_5C_trialavg_AL_0048_2026-07-14_1.pdf | 11.4 × 3.5 | vector | ±SEM (2026-12-02) | trial average |
 | 5D | Fig5 | paper/figures_final/panels/figure5/sine_5D_trialavg_input_AL_0048_2026-07-14_1.pdf | 11.4 × 3.5 | vector | ±SD | trial-average laser command |
 | 5E | Fig5 | paper/figures_final/panels/figure5/sine_5F_variance_AL_0048_2026-07-14_1.pdf | 5.2 × 4 | vector | — | across-trial variance. ⚠ letter ≠ filename |
 | 5F | Fig5 | paper/figures_final/panels/figure5/sine_5E_rmse_time_AL_0048_2026-07-14_1.pdf | 5.2 × 4 | vector | ±SEM | RMSE over time. ⚠ letter ≠ filename |

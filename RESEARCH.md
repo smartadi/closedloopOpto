@@ -16,6 +16,33 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-02-e · JN: Aditya's final Fig 5 section and caption applied, panel C at SEM
+commit: JN aa2bb37 + this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change. Aditya, on the whole-section editor: "do sem instead of sd in 5C, / rest i approve, put aditya tag and do this".
+**Did/Found:**
+- Fetched JN first. GitHub main was still 6938784, with no Overleaf push since.
+- `results.tex` lines 329-367 replaced by his text (now 329-377). All 38 `\ai` lines are `\aditya`. The two lines he deleted in the editor stay out ("The trial average was sinusoidal in every mode" and "Preview did not lower the error as feedback did, but it reduced the lag").
+- My changes to his text, each reported to him: caption C and the Results pointer to C say SEM (his note). Two spellings fixed ("refernce" and "rerenfe" to "reference"). One comma splice split into two sentences ("... in all three sessions. This accounted for ...").
+- `images/Figure5.pdf` replaced by the rebuild in L-2026-12-02-d.
+- Number sources, unchanged since the editor: STATS_TABLE rows 6s_* (Mouse 3b medians, lags, variances), the 12-02 `sine_ff_across_sessions.m` re-run (per-session values, pooled means and SDs) and the 12-02 `sine_ff_plots_combined.m` run (5G SDs, n per mode).
+- Local commit aa2bb37 on 6938784, not pushed. latexmk: 45 pages, no errors, no undefined references. The Fig 5 float is on page 14 and its caption fits.
+**State:** JN has the final Fig 5 section with his tags and the SEM panel. GitHub JN main is 6938784.
+**Resume:** Push aa2bb37 only on Aditya's OK, after a fetch. It is a text pull, so he does a comment export before and after. Open points for him: the preview block has three names (caption "preview block", 5A art "Feedforward controller", text "trajectory controller"). P1 says "reference signal" and "reference command" where the rest says "target level" (Nick's N3). The kinetics sentence names the opsin but not the indicator. "Feeds ... the PI controller loop" describes CL+p only. Next: the MPC section and Fig 6 caption (editor sent), then Discussion 40 and 49.
+
+### L-2026-12-02-d · Fig 5C band changed from ±SD to ±SEM across trials
+commit: this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+Display change. Math approved by Aditya 2026-12-02: "do sem instead of sd in 5C". Same trials and mean. The band is std(traces,0,1)/sqrt(n) with n = 51, 46, 46, 57 trials (OL, OL+p, CL, CL+p) and no NaNs. 5D keeps ±SD.
+**Did/Found:**
+- `bilateral/sine_ff_plots_combined.m` 5C: SEM band, legend "mean ± SEM", header comment. Headless run on s2 (Mouse 3b) with `EXPORT=false`, then `paperExport(fig_B)` with `PAPER_FINAL` on, so only 5C was written: `panels/figure5/sine_5C_trialavg_AL_0048_2026-07-14_1.pdf`, 12.10 x 3.28 cm (was 3.25).
+- Mean band half-width over 0-4 s, same run: SD 3.40 / 3.63 / 2.37 / 2.94 and SEM 0.48 / 0.54 / 0.35 / 0.39 %ΔF/F (OL / OL+p / CL / CL+p). The SEM band is still wider in both open-loop modes, so the Results pointer to C for the spread still matches the panel.
+- First producer re-run since the 11-03 "Ref" to "Target" patch. Against the patched panel, the layout, traces, titles and n are the same, and only the band and legend differ (side-by-side render). The SD band was clipped at the axis limits. The SEM band is not.
+- The same run printed the 5G medians 3.59 / 3.58 / 2.26 / 3.00, SDs 1.22 / 1.64 / 0.99 / 1.01 and lags 71 / 16 / 46 / 2°, all as in the text.
+- The working copies in `paper/images/figure5/` (PDF, PNG) were reported locked and were not rewritten. Nothing reads them.
+- New `bilateral/fig5_jn_swap.jsx` (Illustrator COM) re-places only the linked 5C in `jn/Figure5.ai` at its old top-left (0.20, -169.01 pt; 342.75 x 92.93 to 343.00 x 93.00 pt) and saves `Figure5.ai` and `Figure5.pdf`. Pixel diff with the old `Figure5.pdf` at 150 dpi: 46,594 pixels changed, all inside panel C except 34 anti-aliasing pixels at the 5A "Target level" label (900 dpi check, no visible change). `sls_audit_pdf`: the same 2 required issues as before (2.9 pt "Target level" in 5A). `jn/Figure5.png` re-rendered at 200 dpi. Old files in `jn/_before_2026-12-02/`.
+- CLAUDE.md shading rule, PAPER.md 5C row and the MANIFEST size note updated.
+**State:** 5C shows ±SEM in the panel and in JN Figure 5 (JN aa2bb37, L-2026-12-02-e). NC's `Figure5.ai` links the same file and takes it when next opened (NC is dropped).
+**Resume:** To undo, put the files in `jn/_before_2026-12-02/` back (the panel goes to `panels/figure5/`) and revert this commit.
+
 ### L-2026-12-02-c · JN: Fig 4 caption and Methods commits pushed
 commit: 5ff569c+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No math change. Aditya: "before we do this i dont think the methods and figure 4 captions edits have been pushed to git overleaf".

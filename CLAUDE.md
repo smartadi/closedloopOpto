@@ -273,6 +273,7 @@ drift to be "unified"; do not reconcile them.
 - Shading: ±std for single-session traces; ±SEM for cross-session means.
   Exception (Aditya 2026-11-30, Nick's review): Fig 2A shows ±1 SEM across trials on the lowest and highest
   amplitude only (`trace_overlay.m` `TO_BAND='sem'`), and its fit window is a bracket, not a band.
+  Exception (Aditya 2026-12-02: "do sem instead of sd in 5C"): Fig 5C shows ±SEM across trials. 5D keeps ±SD.
 - Legend: `ItemTokenSize [6 6]`
 - Helper: `paperFig(w, h)` for figure creation; `paperStyle()` for style constants
 - Export: `exportgraphics(..., 'ContentType', 'vector')` for line-art; 300 dpi PNG for heatmaps

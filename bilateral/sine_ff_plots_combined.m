@@ -6,7 +6,7 @@
 % order; the physical top row of the assembled figure is A, E, F.
 %
 %   paper/images/figure5/sine_5B_single_trial_<sfx>.pdf   – single trial     (12.5 x 3.5)
-%   paper/images/figure5/sine_5C_trialavg_<sfx>.pdf       – trials + average (12.5 x 3.5) +/-std
+%   paper/images/figure5/sine_5C_trialavg_<sfx>.pdf       – trials + average (12.5 x 3.5) +/-SEM
 %   paper/images/figure5/sine_5D_trialavg_input_<sfx>.pdf – avg 638 input mW (12.5 x 3.5) +/-std
 %   paper/images/figure5/sine_5F_rmse_time_<sfx>.pdf      – RMSE over time   (5.2 x 4)   +/-SEM
 %   paper/images/figure5/sine_5E_variance_<sfx>.pdf       – variance vs time (5.2 x 4)
@@ -176,8 +176,10 @@ axB = gobjects(1,nMode); hLeg = gobjects(1,3);
 for m = 1:nMode
     axB(m) = axes(fig_B, 'Position', [cL(m), bm, cW, axH]); hold(axB(m),'on');
     plot(axB(m), T, zeros(size(T)), 'k', 'LineWidth', PS.lw_zero, 'HandleVisibility','off');
-    mu = mean(traces{m},1); sd = std(traces{m},0,1);
-    fill(axB(m), [T fliplr(T)], [mu+sd fliplr(mu-sd)], MODE_COLS(m,:), ...
+    % Band = +/-SEM across the mode's trials (was +/-SD). Aditya 2026-12-02: "do sem instead
+    % of sd in 5C". 5D keeps +/-SD. RESEARCH L-2026-12-02-d.
+    mu = mean(traces{m},1); sem = std(traces{m},0,1)/sqrt(nTr(m));
+    fill(axB(m), [T fliplr(T)], [mu+sem fliplr(mu-sem)], MODE_COLS(m,:), ...
         'FaceAlpha', PS.fa, 'EdgeColor','none', 'HandleVisibility','off');
     h1 = plot(axB(m), T, mu, 'Color', MODE_COLS(m,:), 'LineWidth', PS.lw_mean);
     h2 = plot(axB(m), Tref, refPlot, '--k', 'LineWidth', PS.lw_ref);
@@ -195,7 +197,7 @@ for m = 1:nMode
     text(axB(m), 0.5, 1.06, sprintf('%s (n=%d)', MODE_LABELS{m}, nTr(m)), ...
         'Units','normalized', 'HorizontalAlignment','center', 'Clipping','off');
 end
-lgd = legend(axB(1), [hLeg(1) hLeg(2)], {'mean \pm std','Target'}, 'Orientation','horizontal');
+lgd = legend(axB(1), [hLeg(1) hLeg(2)], {'mean \pm SEM','Target'}, 'Orientation','horizontal');
 paperLegend(lgd); lgd.Units = 'normalized';
 lgd.Position(2) = 0.01; lgd.Position(1) = 0.5 - lgd.Position(3)/2;
 linkaxes(axB,'x');
