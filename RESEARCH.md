@@ -16,6 +16,19 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-01-m · Fig 4D stacked: OL and CL residual power above, CL / OL below
+commit: 2b89a19+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change: display only, same file and columns (`data/stats_v2/corrected/sensitivity_curve.csv`, 11-02 run). Aditya: "we should make this the paper panel and edit figure and caption and text acordingly, first give me figure 4, if i like the layout ill approve it" (after a dB preview he found confusing for neuroscience readers: "two differnet units").
+**Did/Found:**
+- `stats_v2/fig4_paper_panels.py` `main_D`: same 4.5 x 4.45 cm panel and row-2 axes band, split into two axes (1.38 cm each, 0.44 cm gap). Top: `P_OL_full_geo` (red) and `P_CL_full_geo` (blue), log axis, "Power" with "(%ΔF/F)²/Hz". Bottom: `S_full` with its band, `S_pre` in gray, the 3.7 Hz delay line, as before. The CI-based "Reduced"/"Amplified" bars (`stretches_on`) are replaced by plain "Suppressed"/"Amplified" labels, since the D text now reports no tests. Left margin 1.05 to 1.3 cm for the units line.
+- Units written "(%ΔF/F)²/Hz": the mathtext "Hz$^{-1}$" came out in DejaVu with 4.2 pt superscripts (`sls_audit_pdf` note), and Arial has no superscript minus.
+- Old panel backed up in `paper/images/figure4/paper_py/_before_stackedD_2026-12-01/`. Preview Figure 4 built with `fig4_jn_build.py --out paper/figures_final/jn/_stackedD_preview_2026-12-01`: 17.60 x 13.08 cm, every panel at its old position, D's lower x axis in line with C and E. `sls_audit_pdf`: 0 required issues, type 6, 7 and 10 pt.
+- Side-quest previews (scratchpad, not in the repo): the same curve in dB, 10·log10(CL/OL) = 20·log10|S|, -3.3 dB at 0.5 Hz, peak +2.9 dB at 4.17 Hz.
+- Adopted. Aditya: "Approve layout". `fig4_jn_build.py` rerun in place: `paper/figures_final/jn/Figure4.png` is byte-identical to the preview, `sls_audit_pdf` 0 required issues. The previous build is in `paper/figures_final/jn/_before_stackedD_2026-12-01/`.
+- Closedloop_edit: `images/Figure4.pdf` replaced, local commit dcb9da1 on 2f3cc8c (its diff to origin/main lists only `images/Figure4.pdf`). Not pushed. `latexmk`: 44 pages, no errors, no undefined references.
+**State:** the JN Figure 4 has the stacked D. Its caption still lacks D and E lines and has the old F-H letters, and the D Results text still describes one panel; both are drafted for Aditya next.
+**Resume:** push JN dcb9da1 only with Aditya's OK (figures only while Nick's comments are open: he pushes from Overleaf first, the figure commit goes on top, he pulls with a comment export before and after). To undo: copy `_before_stackedD_2026-12-01/` back in `paper/images/figure4/paper_py/` and `paper/figures_final/jn/`, and revert this commit and dcb9da1.
+
 ### L-2026-12-01-l · JN: Fig 4C and 4D Results, the Methods repair list, supplement and tables pushed
 commit: ff36ddb+this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No math change: the text now describes the approved analyses. Aditya: "i want you to apply this figure adjustment and the result text only coreesponding to this not the subsequent sections, i also want you to apply all the mehods changes and supplementary changes and push them". JN main pushed 0bfc9a3..d1c89c2: a8e2137 figure, ee89751 Results, 0e938bc Methods, d1c89c2 supplement and tables. The held local commit 7410106 is kept on `backup/jn-held-results-2026-12-01`, and main was reset to Overleaf's 0bfc9a3 before editing.
