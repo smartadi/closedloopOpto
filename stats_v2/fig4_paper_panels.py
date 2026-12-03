@@ -332,14 +332,24 @@ def main_C(tr, tests):
 def main_D():
     """4D stacked (Aditya 2026-12-01: "we should make this the paper panel"). Top: OL and CL residual power,
     session geometric means over 0-3 s. Bottom: their ratio, CL / OL, the curve 4D showed before, with the
-    before-stimulus ratio. On log axes the bottom curve is the vertical gap between the two top curves.
+    before-stimulus ratio. (On the 12-01 log axes the bottom curve was the vertical gap between the two top
+    curves. With the linear power axis of 12-03 it is not.)
     Display only, same file and columns as before; the CI-based "Reduced"/"Amplified" bars are replaced by
     plain labels (no tests in the D text). The single-panel version is in git and in
-    paper/images/figure4/paper_py/_before_stackedD_2026-12-01/."""
+    paper/images/figure4/paper_py/_before_stackedD_2026-12-01/.
+    2026-12-03 (hub #116, display only, RESEARCH L-2026-12-03-b): Aditya "D: change top y axis to linear
+    scale" and "lets not stop at 0.5hz can we go down to zero". Frequency is now linear from 0 to 10 Hz on
+    both axes (a log axis cannot reach 0), and the top power axis is linear, so the area under each top
+    curve is that condition's variance. The bottom ratio stays on a log axis. Curves start at the first
+    bin above 0 Hz: the 0 Hz bin of the one-sided periodogram is not doubled (sensitivity.periodograms), so
+    it would plot at half height. The 3 s Hann window resolves about 0.67 Hz, so the shape below that is
+    not resolved. Log-frequency version: paper/images/figure4/paper_py/_before_linearD_2026-12-03/."""
     from sensitivity_cert import THETA
     c = pd.read_csv(DATA / "sensitivity_curve.csv")
     f = c["f_hz"].to_numpy()
-    kp = (f >= 0.5) & (f <= 17.5)
+    FMAX = 10.0
+    kp = (f > 0) & (f <= FMAX)
+    xt = (0, 2, 4, 6, 8, 10)
     # same 4.5 x 4.45 cm panel and row-2 axes band as before, split into two axes; the left margin grows
     # from 1.05 to 1.3 cm for the units line of the top axis
     fig = plt.figure(figsize=(4.5 * CM, ROW2_H * CM))
@@ -349,40 +359,40 @@ def main_D():
 
     aP.plot(f[kp], c["P_OL_full_geo"][kp], color=OL, lw=1.0)
     aP.plot(f[kp], c["P_CL_full_geo"][kp], color=CL, lw=1.0)
-    aP.set_yscale("log")
-    aP.set_ylim(1e-3, 8)
-    aP.set_yticks([1e-2, 1])
-    aP.set_yticklabels(["0.01", "1"])
-    aP.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
-    log_freq_axis(aP, 0.5, 17.5, (0.5, 1, 2, 4, 8, 16))
+    aP.set_ylim(0, 10)
+    aP.set_yticks([0, 5, 10])
+    aP.set_xlim(0, FMAX)
+    aP.set_xticks(xt)
     aP.set_xticklabels([])
     aP.set_ylabel("Power")
     aP.yaxis.set_label_coords(-0.30, 0.5)
     # "²" is an Arial glyph at 6 pt; mathtext superscripts came out in DejaVu at 4.2 pt (sls_audit_pdf)
-    aP.text(-0.235, 0.5, "(%ΔF/F)²/Hz", transform=aP.transAxes, rotation=90, ha="center",
+    aP.text(-0.20, 0.5, "(%ΔF/F)²/Hz", transform=aP.transAxes, rotation=90, ha="center",
             va="center", fontsize=6)
-    aP.text(0.56, 3.4, "OL", color=OL, ha="left", va="bottom")
-    aP.text(3.2, 0.42, "CL", color=CL, ha="left", va="bottom")
-    aP.text(17.0, 7.0, "During stimulus", color="0.4", ha="right", va="top")
+    aP.text(0.98, 1.0, "During stimulus", color="0.4", transform=aP.transAxes, ha="right", va="top")
+    aP.text(0.98, 0.76, "OL", color=OL, transform=aP.transAxes, ha="right", va="top", fontweight="bold")
+    aP.text(0.98, 0.54, "CL", color=CL, transform=aP.transAxes, ha="right", va="top", fontweight="bold")
 
     aS.axhline(1, color="0.5", lw=0.75, ls="--", zorder=1)
     aS.plot(f[kp], c["S_pre"][kp], color="0.6", lw=1.0, zorder=2)
     aS.fill_between(f[kp], c["S_full_lo"][kp], c["S_full_hi"][kp], color="0.8", lw=0, zorder=3)
     aS.plot(f[kp], c["S_full"][kp], color="k", lw=1.0, zorder=4)
     lim = 1 / (2 * np.pi * THETA)
-    aS.axvline(lim, color="0.3", lw=0.75, ls=":", zorder=2)
-    aS.text(lim * 1.07, 0.33, f"Delay limit\n{lim:.1f} Hz", color="0.3", ha="left", va="bottom")
+    for a in (aP, aS):   # the limit line runs through both axes, its label sits in the empty top axes
+        a.axvline(lim, color="0.3", lw=0.75, ls=":", zorder=2)
+    aP.text(lim + 0.25, 1.5, f"Delay limit\n{lim:.1f} Hz", color="0.3", ha="left", va="bottom")
     aS.set_yscale("log")
-    aS.set_ylim(0.3, 3.0)
-    aS.set_yticks([0.5, 1, 2])
-    aS.set_yticklabels(["0.5", "1", "2"])
+    aS.set_ylim(0.1, 3.0)
+    aS.set_yticks([0.2, 0.5, 1, 2])
+    aS.set_yticklabels(["0.2", "0.5", "1", "2"])
     aS.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
-    log_freq_axis(aS, 0.5, 17.5, (0.5, 1, 2, 4, 8, 16))
+    aS.set_xlim(0, FMAX)
+    aS.set_xticks(xt)
     aS.set_ylabel("CL / OL")
     aS.yaxis.set_label_coords(-0.30, 0.5)
-    aS.text(0.52, 1.4, "Before stimulus", color="0.5", ha="left", va="bottom")
-    aS.text(0.85, 0.32, "Suppressed", color="k", ha="left", va="bottom")
-    aS.text(6.0, 2.0, "Amplified", color="k", ha="left", va="bottom")
+    aS.text(9.9, 0.80, "Before stimulus", color="0.5", ha="right", va="top")
+    aS.text(0.3, 0.11, "Suppressed", color="k", ha="left", va="bottom")
+    aS.text(5.2, 2.0, "Amplified", color="k", ha="left", va="bottom")
     xlabel_cm(fig, x0 + w / 2, "Frequency (Hz)")
     save(fig, "f4D_sensitivity")
     print(f"  delay limit {lim:.2f} Hz; stacked: power (top), CL / OL (bottom)")
