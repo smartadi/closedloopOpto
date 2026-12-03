@@ -16,6 +16,18 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-03-a · Fig 4 changes asked for in the 12-02 Nick meeting: previews only, no paper panel changed
+commit: this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
+No math change and no paper panel changed. Aditya: "added a new meeting with nick, look at ti, made some notes on figure 4 ... i want to add these figures". His caption notes (Overleaf, not on GitHub): after A "add freq decomposition here"; "D: change top y axis to linear scale, E: add freq spectrum of q1 and q4; effectiveness of CL over OL on Q1 and Q4". Nick's asks: hub `meetings/nick/2026-12-02.md` items .1 to .4 (Claude's summary of the transcript, checked against transcript lines 10-27, 45-56 and 89-100).
+**Did/Found:**
+- Top of 4D drawn four ways from the same `sensitivity_curve.csv` columns (`preview_2026-12-03/d_top_preview.py`): log power on log frequency (now), linear power on log frequency, frequency x power on log frequency, linear power on linear frequency from 0 Hz. The panel starts at 0.5 Hz, so it leaves out most of what closed loop removes. Per-session band budget (`data/stats_v2/corrected/sens_trials_budget.csv`, mean of 15 sessions, (%ΔF/F)^2, OL then CL): 0-1 Hz 4.83, 1.70; 1-3 Hz 0.85, 0.91; 3-6 Hz 0.44, 0.66; 6-17.5 Hz 0.10, 0.11; total 6.22, 3.39. Tested CL/OL band ratios (`sensitivity_bands.csv`, full window): 0-1 Hz 0.32 (95% CI 0.24-0.43, lower in 15 of 15), 1-2 Hz 0.92 (n.s.), 2-4 Hz 1.39, 4-10 Hz 1.50.
+- Q1 and Q4 residual spectra themselves (`q14_spectra_dump.py` saves the `quartile_spectra()` output of `stats_v2/state_spectra_tests.py`: same sessions, onsets, spectra, pooled quartile cut points and windows as 4E; `q14_preview.py` plots session geometric means, locked window). Motion: 11 sessions. Absolute 1-4 Hz: 14 OL and 15 CL sessions. Motion Q4 in OL has its excess power below 1 Hz, and in CL that power is at the Q1 level. The 4 Hz bump is largest in CL Q1. Absolute 1-4 Hz Q4 in OL is higher at all frequencies, and CL Q4 keeps a bump near 4 Hz. For absolute power the locked state window shares the 1-4 Hz band with the 0-3 s spectrum, as the 4E script notes.
+- Not computed: the CL/OL ratio within Q1 and within Q4. It is a new quantity, so its method goes to Aditya first.
+- The supplement panel `f4S_error_bands` (error power by quartile in < 1, 1-4 and > 4 Hz, OL and CL; approved 11-18) already answers Nick's item .4 (variance reduction in high-motion and high-synchrony trials). It may be the "freq decomposition" of Aditya's note by A. Asked.
+- `MEETINGS.md` stops at 2026-09-24. The hub holds the 10-07 to 12-02 meetings.
+**State:** previews and their scripts in `paper/images/figure4/preview_2026-12-03/` (gitignored). Waiting on Aditya: what "freq decomposition" by A means, the axis for the top of D, the method and state window for CL/OL by quartile, and the power axis of the spectra panel.
+**Resume:** after his answers, add the panels to `stats_v2/fig4_paper_panels.py` (spectra from `state_spectra_tests.py`), rebuild with `paper-writing/fig4_jn_build.py`, run `sls_audit_pdf`, then the caption and Results.
+
 ### L-2026-12-02-f · JN: Aditya's MPC section and Fig 6 caption applied, Fig 5 and MPC pushed
 commit: JN 508bc2e + this · branch: hub/100-sparse-kernel · issues: research-hub #92 · pc: Pinnacle
 No math change. Aditya, on the MPC editor: "i edited the primary text not the numbers reporting, ill do it on the main text on overlear, make thiese aditya tags and push to overleaf".
