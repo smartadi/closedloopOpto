@@ -16,6 +16,18 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-04-a · Data-learned loop model, check 1: the Methods PI reproduces the rig's logged command in 7 of 15 sessions
+commit: this · branch: hub/100-sparse-kernel · issues: research-hub #116, #120 · pc: Pinnacle
+Math approved by Aditya 2026-12-04: "Approve" (the data-learned loop model posted in chat 12-03). Only check 1 ran. No model code was written: Aditya's next message (Fig 4 notes) closed the method gate, and check 1 changes three parts of the approved model, which go back to him.
+**Ran:** `paper/images/figure4/preview_2026-12-04/pi_check_explore.py` (gitignored). For every CL trial (tuning and validation) it applies methods eq:pi and eq:integral with the trial's logged gains (`input_params` rows 3-5 = K_r, K_p, K_i; ū = K_r|r|, clamps p 5 V, q 1 V, u in [0, 2.45] V) to the rig's logged online dF/F `d/states` and compares with the rig's logged command `d/iputs`, over shifts of states (-1..+2), command lag (-1..+1) and integral start (-1..+1). R^2 is over frames 3-101 of each trial.
+**Found:**
+- Best R^2 per session, m1-m15: 0.344, 0.556, 0.071, 0.453, 0.348, 0.486, 0.071, -0.319, 0.998, 0.891, 0.993, 0.866, 0.999, 0.99999, 0.99992. The PI matches in the 7 sessions from 2025-04-19 on (m9-m15: AL_0039 x4, AL_0033 m12, AL_0048, AL_0051), with median |error| 0 to 6 mV. In m14 and m15 the best alignment is: command logged at cycle t computed from states at t, integral from the first command frame. It does not match in the 8 earlier AL_0033 sessions (m1-m8, 2025-01-20 to 04-15). There the command starts at ū + K_p e as expected, then departs from it. Not resolved: an earlier controller build, a different integral, or gains not as logged. Methods eq:pi may not describe m1-m8.
+- `d/iputs` on OL trials equals K_r|r| exactly (m1 0.875 V, m10 0.500 V). The analog laser trace (`d/inpVals`, frame-averaged) does not: m4 OL level 0.645 V vs K_r|r| 0.850 V, m10 0.633 vs 0.500, m14 0.848 vs 0.250. So the analog trace is not in controller volts.
+- `d/states` and `d/iputs` share the loop clock: the OL trial-average dip in states follows the command onset (m10: -1.27 %ΔF/F 3 frames after onset). In the 2025 builds, analysis `data.dFk` index k matches states index k + 1401 (r 0.975 to 0.998 in m1, m4, m10). In m14 and m15 the best match is r 0.77 and 0.66 at +1.
+- The Fig 2 impulse fits are not usable for the loop gain: their DC gains are -2072423, 0.222, -0.709 and 178.
+**State:** the model is waiting on Aditya for three changes: rig logs as y and u, command lags 1-35 (u(t) is computed from y(t)), and prediction only in the 7 matching sessions.
+**Resume:** on approval, write `stats_v2/loop_arx.py` and SPEC.md section 9, then run checks 2-4 and the prediction. Ask Aditya, or check the rig code history, about the m1-m8 controller.
+
 ### L-2026-12-03-d · Loop model with the full signal-to-response lag: closed-form bounds, model sent for approval
 commit: this · branch: hub/100-sparse-kernel · issues: research-hub #116, #120 · pc: Pinnacle
 No code or panel changed. Aditya: "it has to be the signal to response lag including the loop latency and opsin kitnetics slowness" (about the near-4 Hz amplification, L-2026-12-03-c).
