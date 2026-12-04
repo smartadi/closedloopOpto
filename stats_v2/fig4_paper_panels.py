@@ -398,6 +398,48 @@ def main_D():
     print(f"  delay limit {lim:.2f} Hz; stacked: power (top), CL / OL (bottom)")
 
 
+def main_A2(q14):
+    """Beneath 4A (Aditya 2026-12-04: "beneath 4A we should put the freq spectum of all the condition except
+    high initial dev, we should bin the trials into Q1 and Q4 ..."; "OL trials, the comparision should be
+    used for 4E,D"). OL residual power of Q1 and Q4 trials for motion, rel 1-4 Hz and abs 1-4 Hz: the
+    denominator and numerator of 4E's ratio, from state_spectra_tests.py (state_spectra_q14_curves.csv,
+    locked [-2,+3) s state window, session geometric means). Display only, RESEARCH L-2026-12-04-c.
+    Same width as 4A, with each tile under the 4A tile of its state (tile x from f4A_exemplars_jn.pdf);
+    the space under the initial-deviation tile holds the key. Axes as 4D: linear 0-10 Hz, linear power."""
+    fig = plt.figure(figsize=(10.62 * CM, 2.45 * CM))
+    TX = {"motion": (2.80, 1.97), "rel14": (5.36, 1.97), "abs14": (7.90, 1.99)}   # cm, 4A tile x and width
+    y0, h = 0.2, 1.5
+    q = q14[(q14["window"] == LOCKED) & (q14["cond"] == "OL")]
+    C1, C4 = "#ff9e9e", "#b30000"   # Q1 light, Q4 dark: tints of OL red
+    for j, st in enumerate(("motion", "rel14", "abs14")):
+        a = axes_cm(fig, TX[st][0], y0, TX[st][1], h)
+        g = q[q["state"] == st].sort_values("freq")
+        f = g["freq"].to_numpy()
+        kp = (f > 0) & (f <= 10)
+        a.plot(f[kp], g["P_Q1"].to_numpy()[kp], color=C1, lw=1.0)
+        a.plot(f[kp], g["P_Q4"].to_numpy()[kp], color=C4, lw=1.0)
+        a.set_xlim(0, 10)
+        a.set_xticks([0, 5, 10])
+        a.set_ylim(0, 12)
+        a.set_yticks([0, 5, 10])
+        if j:
+            a.set_yticklabels([])
+        else:
+            a.set_ylabel("Power")
+            a.yaxis.set_label_coords(-0.42, 0.5)
+            a.text(-0.30, 0.5, "(%ΔF/F)²/Hz", transform=a.transAxes, rotation=90, ha="center",
+                   va="center", fontsize=6)
+        if j == 1:
+            a.set_xlabel("Frequency (Hz)")
+        print(f"  A2 {st}: {int(g['n_sessions'].iloc[0])} sessions, max Q1 {g['P_Q1'][kp].max():.2f}, "
+              f"Q4 {g['P_Q4'][kp].max():.2f}")
+    W, H = fig.get_size_inches() / CM
+    for k, (s, c) in enumerate((("Open loop", "k"), ("Q1 (low)", C1), ("Q4 (high)", C4))):
+        fig.text(0.35 / W, 1 - (y0 + 0.1 + 0.3 * k) / H, s, color=c, fontsize=6, ha="left", va="top",
+                 fontweight="bold")
+    save(fig, "f4A2_q14_spectra")
+
+
 def main_E(curves, clus):
     """Curves only: the cluster bars were dropped at Aditya's request 2026-11-19 ("Drop the bars",
     L-2026-11-19-a). The cluster test is still run and printed here for the record."""
@@ -778,6 +820,7 @@ def main():
     clus = pd.read_csv(DATA / "state_spectra_clusters.csv")
     qt = pd.read_csv(DATA / "error_bands_quartiles.csv")
     main_B()
+    main_A2(pd.read_csv(DATA / "state_spectra_q14_curves.csv"))
     qc = main_C(tr, tests)
     main_D()
     main_E(curves, clus)

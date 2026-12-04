@@ -16,6 +16,17 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-04-c · OL Q1 and Q4 spectra added beneath 4A; JN Figure 4 rebuilt
+commit: this · branch: hub/100-sparse-kernel · issues: research-hub #115, #92 · pc: Pinnacle
+Display only, no math change: the Q1 and Q4 spectra are the denominator and numerator of 4E's approved Q4/Q1 ratio (state_spectra_tests.py, math approved 2026-11-13). Aditya: "beneath 4A we should put the freq spectum of all the condition except high initial dev, we should bin the trials into Q1 and Q4 and present two spectrums one for each for three conditions motion(high and low), rel 1-4hz(high and low) and abs 1-4hz (high and low)", then "OL trials, the comparision should be used for 4E,D".
+**Changed:**
+- `stats_v2/state_spectra_tests.py` also writes `data/stats_v2/corrected/state_spectra_q14_curves.csv`: the group Q1 and Q4 spectra (geometric mean over the same sessions as the ratio curve), per window, state and condition. Output only, no random draws: `state_spectra_curves.csv` and `state_spectra_tests.csv` are byte-identical after the rerun (md5 checked).
+- `stats_v2/fig4_paper_panels.py` new `main_A2()` -> `paper/images/figure4/paper_py/f4A2_q14_spectra.{pdf,png}`, 10.62 x 2.45 cm. OL only, locked [-2,+3) s state window, Q1 light red and Q4 dark red, linear 0-10 Hz and linear power 0-12 (%ΔF/F)²/Hz as in 4D. Each tile sits under the 4A tile of its state (x from `f4A_exemplars_jn.pdf`). The key ("Open loop", Q1, Q4) is under the initial-deviation tile. Unlettered: part of A.
+- `paper-writing/fig4_jn_build.py`: row cells can stack panels in one column, only the first lettered. Row 1 = (A over the new panel, 0.15 cm gap) | B.
+**Found:** sessions: motion 11, rel 1-4 Hz 15, abs 1-4 Hz 14. Largest curve value, Q1 then Q4 (%ΔF/F)²/Hz: motion 4.75, 10.41; rel 7.71, 7.63; abs 8.04, 11.01 (same as the 12-04 preview). On linear axes the Q1/Q4 difference shows below about 2 Hz, and the 1-4 Hz part is too small to see. JN Figure4.pdf is now 17.60 x 14.39 cm (was 17.60 x 13.08). B keeps its 4.4 cm height, so 1.3 cm is empty under B. `sls_audit_pdf`: 0 required issues for the panel and the figure.
+**State:** JN Figure 4 rebuilt in `paper/figures_final/jn/` (gitignored; the previous Figure4.pdf and .png are in `paper/figures_final/jn/_before_2026-12-04/`). Caption not changed. Nothing pushed to JN.
+**Resume:** Aditya to check the figure. Open: a letter for the new panel (now part of A), 4E still on log axes from 0.5 Hz, the empty space under B. Then the caption snippet (`\ai{}`), the CL-over-OL by quartile method (#117), and the JN figures-only push when he says.
+
 ### L-2026-12-04-b · Loop model stopped; Q1 and Q4 spectra for three states previewed for the space beneath 4A
 commit: this · branch: hub/100-sparse-kernel · issues: research-hub #115, #116 · pc: Pinnacle
 No math change and no paper panel changed. Aditya: "wait just roll back ill do this step by step". The data-learned loop model (L-2026-12-04-a) is stopped before any code: `stats_v2/SPEC.md` and the repo are unchanged, and the check 1 log entry stays as the record. Then: "beneath 4A we should put the freq spectum of all the condition except high initial dev, we should bin the trials into Q1 and Q4 and present two spectrums one for each for three conditions motion(high and low), rel 1-4hz(high and low) and abs 1-4hz (high and low)".

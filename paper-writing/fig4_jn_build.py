@@ -7,6 +7,8 @@ Layout, 17.6 cm wide, letters as Aditya set them. Row 2 reads C, D, E since 2026
 sensitivity figure now becomes D and state vs RMSE becomes C, would also require figure replacement");
 it read D, C, E before:
   row 1  A state exemplar trials (0-1 s and 1-3 s shaded)  |  B unique R^2 in those two windows
+         beneath A, unlettered (2026-12-04, L-2026-12-04-c): OL Q1/Q4 residual spectra for motion,
+         rel and abs 1-4 Hz, each under its A tile (stats_v2/fig4_paper_panels.py main_A2)
   row 2  C state quartile tiles  |  D CL/OL residual power  |  E Q4/Q1 state spectra
   row 3  F predictor kernel map  |  G A = G + L  |  H rejection ratio
 
@@ -41,6 +43,7 @@ W, ROW_GAP = 17.6, 0.3
 
 SRC = {
     'A': IMG / 'f4A_exemplars_jn.pdf',
+    'A2': IMG / 'paper_py' / 'f4A2_q14_spectra.pdf',
     'B': IMG / 'paper_py' / 'f4B_unique.pdf',
     'C': IMG / 'paper_py' / 'f4C_quartiles.pdf',
     'D': IMG / 'paper_py' / 'f4D_sensitivity.pdf',
@@ -49,7 +52,10 @@ SRC = {
     'G': IMG / 'f4_agl.pdf',
     'H': PAN / 'f4_cl_reject_RR.pdf',
 }
-ROWS = [['A', 'B'], ['C', 'D', 'E'], ['F', 'G', 'H']]
+# A row cell may be a tuple: panels stacked in one column, only the first lettered (A2 = OL Q1/Q4 spectra
+# beneath 4A, Aditya 2026-12-04, RESEARCH L-2026-12-04-c)
+ROWS = [[('A', 'A2'), 'B'], ['C', 'D', 'E'], ['F', 'G', 'H']]
+STACK_GAP = 0.15
 INSET = {'F': 0.4}          # F's title starts at its left edge, so the row starts right of the letter
 
 
@@ -80,8 +86,9 @@ JS = r"""
     p.translate(ab[0] + o.x * cm - b[0], ab[1] - o.y * cm - b[1]);
     b = p.geometricBounds;
     out.push(o.n + ' x ' + o.x.toFixed(2) + ' y ' + o.y.toFixed(2) + ' w ' + ((b[2] - b[0]) / cm).toFixed(2) + ' h ' + ((b[1] - b[3]) / cm).toFixed(2));
+    if (!o.l) continue;
     var t = L.textFrames.add();
-    t.contents = o.n;
+    t.contents = o.l;
     t.textRange.characterAttributes.textFont = arial;
     t.textRange.characterAttributes.size = 10;
     t.textRange.characterAttributes.fillColor = black;
@@ -102,17 +109,26 @@ JS = r"""
 def layout(sizes):
     """Equal gaps across each row, tops on the row line; letter in the gap left of each panel
     (inside the first panel of a row), as fig2_jn_build.jsx."""
+    def cell(c):
+        c = c if isinstance(c, tuple) else (c,)
+        return c, max(sizes[n][0] for n in c), sum(sizes[n][1] for n in c) + STACK_GAP * (len(c) - 1)
+
     ops, y = [], 0.0
     for row in ROWS:
-        x0 = INSET.get(row[0], 0.0)
-        used = sum(sizes[n][0] for n in row)
+        cells = [cell(c) for c in row]
+        x0 = INSET.get(cells[0][0][0], 0.0)
+        used = sum(w for _, w, _ in cells)
         g = (W - x0 - used) / (len(row) - 1)
         assert g >= 0.35, f'row {row}: {used:.2f} cm of panels leaves {g:.2f} cm gaps'
         x = x0
-        for i, n in enumerate(row):
-            ops.append({'n': n, 'x': round(x, 3), 'y': round(y, 3), 'lx': round(0.0 if i == 0 else x - 0.31, 3)})
-            x += sizes[n][0] + g
-        y += max(sizes[n][1] for n in row) + ROW_GAP
+        for i, (names, w, _) in enumerate(cells):
+            yy = y
+            for k, n in enumerate(names):
+                ops.append({'n': n, 'l': n if k == 0 else '', 'x': round(x, 3), 'y': round(yy, 3),
+                            'lx': round(0.0 if i == 0 else x - 0.31, 3)})
+                yy += sizes[n][1] + STACK_GAP
+            x += w + g
+        y += max(h for _, _, h in cells) + ROW_GAP
     return ops, y - ROW_GAP
 
 
@@ -126,7 +142,7 @@ def main():
     for n, s in SRC.items():
         shutil.copy2(s, out / 'fig4' / f'{n}.pdf')
     sizes = {}
-    for n in 'ABCDEFGH':
+    for n in SRC:
         r = fitz.open(out / 'fig4' / f'{n}.pdf')[0].rect
         sizes[n] = (r.width / CM, r.height / CM)
         print(f'{n} {sizes[n][0]:.2f} x {sizes[n][1]:.2f} cm')

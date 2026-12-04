@@ -21,6 +21,7 @@ Run from the project root:
     stats_v2/.venv/Scripts/python.exe -I stats_v2/state_spectra_tests.py
 OUT  data/stats_v2/corrected/state_spectra_tests.csv   (one row per state x window x band x test)
      data/stats_v2/corrected/state_spectra_curves.csv  (per-frequency group ratio and 95% band)
+     data/stats_v2/corrected/state_spectra_q14_curves.csv  (group Q1 and Q4 spectra, 2026-12-04)
 """
 import sys
 from pathlib import Path
@@ -87,7 +88,7 @@ def main():
     sess = [loader.load_session(sid, onset_frames=onsets.get(sid)) for sid in loader.SESSION_IDS]
     spectra = [condition_spectra(s) for s in sess]
 
-    test_rows, curve_rows = [], []
+    test_rows, curve_rows, q14_rows = [], [], []
     for wname, rng in WINDOWS.items():
         fam = []
         for st in CURVES:
@@ -106,6 +107,14 @@ def main():
                 for f, a, b, d in zip(FREQ, m, lo, hi):
                     curve_rows.append({"window": wname, "state": st, "cond": c, "freq": f,
                                        "ratio": np.exp(a), "lo": np.exp(b), "hi": np.exp(d), "n_sessions": n})
+                # Q1 and Q4 spectra themselves, the denominator and numerator of the ratio above, same
+                # sessions, group = geometric mean over sessions (2026-12-04, Aditya: OL Q1/Q4 spectra
+                # beneath 4A; RESEARCH L-2026-12-04-c). Output only: no random draws, the ratio is unchanged.
+                G1 = np.exp(np.mean([np.log(q[c][0]) for _, q in per if q[c] is not None], axis=0))
+                G4 = np.exp(np.mean([np.log(q[c][1]) for _, q in per if q[c] is not None], axis=0))
+                for f, p1, p4 in zip(FREQ, G1, G4):
+                    q14_rows.append({"window": wname, "state": st, "cond": c, "freq": f,
+                                     "P_Q1": p1, "P_Q4": p4, "n_sessions": n})
                 nmin = min(min(q[c][2], q[c][3]) for _, q in per if q[c] is not None)
                 print(f"{wname:20s} {st:7s} {c}: {n} sessions, fewest trials in Q1 or Q4 = {nmin}")
             if st not in TESTED:
@@ -129,6 +138,7 @@ def main():
     tdf = pd.DataFrame(test_rows)
     tdf.to_csv(OUT / "state_spectra_tests.csv", index=False)
     pd.DataFrame(curve_rows).to_csv(OUT / "state_spectra_curves.csv", index=False)
+    pd.DataFrame(q14_rows).to_csv(OUT / "state_spectra_q14_curves.csv", index=False)
     with pd.option_context("display.width", 200, "display.max_rows", 100):
         show = tdf[["window", "state", "band", "test", "ratio", "ci_lo", "ci_hi", "p", "p_holm", "k", "n"]]
         print(show.to_string(index=False, float_format=lambda x: f"{x:.3g}"))
