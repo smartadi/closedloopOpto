@@ -16,6 +16,14 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-04-e · Panel beneath 4A on a log power axis; colour strips parked
+commit: this · branch: hub/100-sparse-kernel · issues: research-hub #115, #92 · pc: Pinnacle
+Display only, no math change. Aditya: "table this, lets lpot the 2d version with log yaxis". The colour-strip versions (L-2026-12-04-d) are parked.
+**Changed:** `stats_v2/fig4_paper_panels.py` `main_A2()`: power axis log, 0.002 to 20 (%ΔF/F)²/Hz, ticks 0.01, 0.1, 1, 10, no minor ticks. Frequency stays linear 0-10 Hz. "Power" and the units line moved left (they overlapped the longer tick labels) and the key moved to 0.15 cm. Same data, size and tile positions. JN Figure 4 rebuilt with `paper-writing/fig4_jn_build.py` (17.60 x 14.39 cm).
+**Found:** on the log axis the Q1/Q4 difference shows at 1-10 Hz. Motion: Q4 above Q1 below about 1 Hz and below Q1 above it. Rel 1-4 Hz: Q4 above Q1 at about 1-4 Hz, overlapping elsewhere. Abs 1-4 Hz: Q4 above Q1 at every frequency. Same pattern as the ratio strip of L-2026-12-04-d. `sls_audit_pdf`: 0 required issues for the panel and the figure.
+**State:** panel and figure rebuilt locally; caption not changed; nothing pushed to JN.
+**Resume:** Aditya to check. Open: a letter for the panel, 4E still log frequency from 0.5 Hz while 4D and this panel are linear from 0, the empty space under B, then the caption snippet.
+
 ### L-2026-12-04-d · OL Q1/Q4 spectra as colour strips: preview only
 commit: this · branch: hub/100-sparse-kernel · issues: research-hub #115 · pc: Pinnacle
 No math change and no paper panel changed. Aditya: "why dont we instead use a line(more of a rectangle really) along xaxis with color denoting the freq intensity, also how do we amplify the differnece between these?"

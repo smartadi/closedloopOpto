@@ -405,7 +405,7 @@ def main_A2(q14):
     denominator and numerator of 4E's ratio, from state_spectra_tests.py (state_spectra_q14_curves.csv,
     locked [-2,+3) s state window, session geometric means). Display only, RESEARCH L-2026-12-04-c.
     Same width as 4A, with each tile under the 4A tile of its state (tile x from f4A_exemplars_jn.pdf);
-    the space under the initial-deviation tile holds the key. Axes as 4D: linear 0-10 Hz, linear power."""
+    the space under the initial-deviation tile holds the key. Linear 0-10 Hz as 4D; log power since 12-04."""
     fig = plt.figure(figsize=(10.62 * CM, 2.45 * CM))
     TX = {"motion": (2.80, 1.97), "rel14": (5.36, 1.97), "abs14": (7.90, 1.99)}   # cm, 4A tile x and width
     y0, h = 0.2, 1.5
@@ -420,14 +420,19 @@ def main_A2(q14):
         a.plot(f[kp], g["P_Q4"].to_numpy()[kp], color=C4, lw=1.0)
         a.set_xlim(0, 10)
         a.set_xticks([0, 5, 10])
-        a.set_ylim(0, 12)
-        a.set_yticks([0, 5, 10])
+        # log power axis (Aditya 2026-12-04: "lets lpot the 2d version with log yaxis", L-2026-12-04-e);
+        # frequency stays linear from 0 as in 4D
+        a.set_yscale("log")
+        a.set_ylim(2e-3, 20)
+        a.set_yticks([1e-2, 1e-1, 1, 10])
+        a.set_yticklabels(["0.01", "0.1", "1", "10"])
+        a.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
         if j:
             a.set_yticklabels([])
         else:
             a.set_ylabel("Power")
-            a.yaxis.set_label_coords(-0.42, 0.5)
-            a.text(-0.30, 0.5, "(%ΔF/F)²/Hz", transform=a.transAxes, rotation=90, ha="center",
+            a.yaxis.set_label_coords(-0.56, 0.5)
+            a.text(-0.43, 0.5, "(%ΔF/F)²/Hz", transform=a.transAxes, rotation=90, ha="center",
                    va="center", fontsize=6)
         if j == 1:
             a.set_xlabel("Frequency (Hz)")
@@ -435,7 +440,7 @@ def main_A2(q14):
               f"Q4 {g['P_Q4'][kp].max():.2f}")
     W, H = fig.get_size_inches() / CM
     for k, (s, c) in enumerate((("Open loop", "k"), ("Q1 (low)", C1), ("Q4 (high)", C4))):
-        fig.text(0.35 / W, 1 - (y0 + 0.1 + 0.3 * k) / H, s, color=c, fontsize=6, ha="left", va="top",
+        fig.text(0.15 / W, 1 - (y0 + 0.1 + 0.3 * k) / H, s, color=c, fontsize=6, ha="left", va="top",
                  fontweight="bold")
     save(fig, "f4A2_q14_spectra")
 
