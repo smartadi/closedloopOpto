@@ -16,6 +16,17 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-03-d · Loop model with the full signal-to-response lag: closed-form bounds, model sent for approval
+commit: this · branch: hub/100-sparse-kernel · issues: research-hub #116, #120 · pc: Pinnacle
+No code or panel changed. Aditya: "it has to be the signal to response lag including the loop latency and opsin kitnetics slowness" (about the near-4 Hz amplification, L-2026-12-03-c).
+**Found (closed form, python one-liners in chat; constants from `stats_v2/sensitivity_cert.py`: latency 29 ms, hold 14 ms, dip time constant 113 ms; 114 ms trough from `impulse-analysis/CLAUDE.md`):**
+- 1/(2 pi theta): 3.70 Hz for 43 ms (latency + hold), 1.11 Hz for 143 ms (latency + trough, the meeting number), 1.02 Hz for 156 ms (latency + hold + dip time constant).
+- If the whole lag were a pure delay in an integrator loop, the loop phase reaches -180 degrees at 1/(4 theta): 5.81 Hz for 43 ms, 1.75 Hz for 143 ms, 1.60 Hz for 156 ms. A stable loop could then cross |S| = 1 only below 3.55, 1.07 and 0.98 Hz. The measured crossing is 1.45 Hz (95% bootstrap CI 1.08-2.56) and the measured peak 4.17 Hz, so the opsin and cortex part of the lag cannot act as a pure delay. It has to be a smooth lag (a low-pass response), whose phase grows more slowly than a delay of the same length.
+- The fitted impulse responses (Fig 2F, `impulse-analysis/data/imp_tf_fits.mat`, archive 2026H2 L2012) have a damped oscillatory dip mode: time constants 0.106 / 0.112 / 0.114 / 0.144 s, frequencies 2.43 / 4.12 / 4.19 / 3.25 Hz. So the response to the laser itself rings in the 2.4-4.2 Hz range.
+- History: the analytic loop stream (`controller-analysis/ctrl_margins.m`, `ctrl_cl_poles.m`) was parked by Aditya in 2026-10 ("drop this stream i think just showing pid efficacy is enough", archive 2026H2 L3857), and JN Methods L272 declines margins from a linear nominal model.
+**State:** method block (latency + fitted impulse response + PI shape, one gain set from the measured crossing) posted in chat for Aditya's approval. Nothing run.
+**Resume:** on approval, implement it as a preview script, compare predicted |S|^2 with `sensitivity_curve.csv` (peak frequency, peak height, ratio at 2 Hz), then decide with him whether it goes in the paper and whether the 4D limit line changes.
+
 ### L-2026-12-03-c · The near-4 Hz shapes in Fig 4D: an intrinsic shoulder before stimulus, amplified by the delayed loop
 commit: this · branch: hub/100-sparse-kernel · issues: research-hub #116, #120 · pc: Pinnacle
 No math change and no paper panel changed. Aditya: "can we explain the upward kink around 4hz in both OL and CL(amplified)". Also Nick's open question in hub `meetings/nick/2026-12-02.md` section D: why closed loop amplifies only near 4 Hz and not everything above the limit.
