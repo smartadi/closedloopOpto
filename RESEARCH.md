@@ -16,6 +16,14 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-04-f · Q4/Q1 row added to the panel beneath 4A
+commit: this · branch: hub/100-sparse-kernel · issues: research-hub #115, #92 · pc: Pinnacle
+Display only, no math change. Aditya: "add q4 over q1 spectra too".
+**Changed:** `stats_v2/fig4_paper_panels.py` `main_A2(q14, curves)`: a second row under each spectra tile with the OL Q4/Q1 ratio and its session-bootstrap 95% band from `state_spectra_curves.csv` (the same curves as 4E's OL line, locked window), log axis 0.15-12, ticks 0.25, 1, 4, dashed line at 1, linear 0-10 Hz. The ratio is asserted equal to P_Q4/P_Q1 of the row above. Panel 10.62 x 3.65 cm (was 2.45). Top row x tick labels removed, x label under the middle ratio tile. JN Figure 4 rebuilt: 17.60 x 15.59 cm (was 14.39).
+**Found (OL, 0-10 Hz, from the run):** motion Q4/Q1 0.36 to 2.33, band 0.20 to 4.12, 11 sessions; rel 1-4 Hz 0.84 to 2.62, band 0.60 to 4.27, 15 sessions; abs 1-4 Hz 1.37 to 5.38, band 0.82 to 8.59, 14 sessions. Motion is above 1 below about 1 Hz and below 1 above it; rel is above 1 at about 1-4 Hz; abs is above 1 at all frequencies. Row 1 is now 6.9 cm tall, so 2.5 cm is empty under B. `sls_audit_pdf`: 0 required issues for the panel and the figure.
+**State:** rebuilt locally; caption not changed; nothing pushed to JN. The OL ratio now appears both here and in 4E (motion, abs).
+**Resume:** Aditya to check. Open: 4E's content now that its OL line repeats here (his note: CL over OL by quartile, #117, needs a method write-up), a letter for this panel, the space under B, then the caption snippet.
+
 ### L-2026-12-04-e · Panel beneath 4A on a log power axis; colour strips parked
 commit: this · branch: hub/100-sparse-kernel · issues: research-hub #115, #92 · pc: Pinnacle
 Display only, no math change. Aditya: "table this, lets lpot the 2d version with log yaxis". The colour-strip versions (L-2026-12-04-d) are parked.

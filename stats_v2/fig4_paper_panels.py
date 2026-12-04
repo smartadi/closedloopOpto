@@ -398,18 +398,22 @@ def main_D():
     print(f"  delay limit {lim:.2f} Hz; stacked: power (top), CL / OL (bottom)")
 
 
-def main_A2(q14):
+def main_A2(q14, curves):
     """Beneath 4A (Aditya 2026-12-04: "beneath 4A we should put the freq spectum of all the condition except
     high initial dev, we should bin the trials into Q1 and Q4 ..."; "OL trials, the comparision should be
     used for 4E,D"). OL residual power of Q1 and Q4 trials for motion, rel 1-4 Hz and abs 1-4 Hz: the
     denominator and numerator of 4E's ratio, from state_spectra_tests.py (state_spectra_q14_curves.csv,
     locked [-2,+3) s state window, session geometric means). Display only, RESEARCH L-2026-12-04-c.
     Same width as 4A, with each tile under the 4A tile of its state (tile x from f4A_exemplars_jn.pdf);
-    the space under the initial-deviation tile holds the key. Linear 0-10 Hz as 4D; log power since 12-04."""
-    fig = plt.figure(figsize=(10.62 * CM, 2.45 * CM))
+    the space under the initial-deviation tile holds the key. Linear 0-10 Hz as 4D; log power since 12-04
+    (L-2026-12-04-e). Second row since 12-04 (Aditya: "add q4 over q1 spectra too", L-2026-12-04-f): the OL
+    Q4/Q1 ratio with its session-bootstrap 95% band, the same curves as 4E's OL line
+    (state_spectra_curves.csv)."""
+    fig = plt.figure(figsize=(10.62 * CM, 3.65 * CM))
     TX = {"motion": (2.80, 1.97), "rel14": (5.36, 1.97), "abs14": (7.90, 1.99)}   # cm, 4A tile x and width
-    y0, h = 0.2, 1.5
+    y0, h, gap, h2 = 0.2, 1.3, 0.22, 1.1
     q = q14[(q14["window"] == LOCKED) & (q14["cond"] == "OL")]
+    r = curves[(curves["window"] == LOCKED) & (curves["cond"] == "OL")]
     C1, C4 = "#ff9e9e", "#b30000"   # Q1 light, Q4 dark: tints of OL red
     for j, st in enumerate(("motion", "rel14", "abs14")):
         a = axes_cm(fig, TX[st][0], y0, TX[st][1], h)
@@ -420,6 +424,7 @@ def main_A2(q14):
         a.plot(f[kp], g["P_Q4"].to_numpy()[kp], color=C4, lw=1.0)
         a.set_xlim(0, 10)
         a.set_xticks([0, 5, 10])
+        a.set_xticklabels([])
         # log power axis (Aditya 2026-12-04: "lets lpot the 2d version with log yaxis", L-2026-12-04-e);
         # frequency stays linear from 0 as in 4D
         a.set_yscale("log")
@@ -427,17 +432,37 @@ def main_A2(q14):
         a.set_yticks([1e-2, 1e-1, 1, 10])
         a.set_yticklabels(["0.01", "0.1", "1", "10"])
         a.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+        b = axes_cm(fig, TX[st][0], y0 + h + gap, TX[st][1], h2)
+        gr = r[r["state"] == st].sort_values("freq")
+        fr = gr["freq"].to_numpy()
+        kr = (fr > 0) & (fr <= 10)
+        assert np.allclose(gr["ratio"].to_numpy()[kr], (g["P_Q4"] / g["P_Q1"]).to_numpy()[kp]), st
+        b.axhline(1, color="0.5", lw=0.75, ls="--", zorder=1)
+        b.fill_between(fr[kr], gr["lo"].to_numpy()[kr], gr["hi"].to_numpy()[kr], color=C1, alpha=0.45, lw=0,
+                       zorder=2)
+        b.plot(fr[kr], gr["ratio"].to_numpy()[kr], color=C4, lw=1.0, zorder=3)
+        b.set_xlim(0, 10)
+        b.set_xticks([0, 5, 10])
+        b.set_yscale("log")
+        b.set_ylim(0.15, 12)
+        b.set_yticks([0.25, 1, 4])
+        b.set_yticklabels(["0.25", "1", "4"])
+        b.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
         if j:
             a.set_yticklabels([])
+            b.set_yticklabels([])
         else:
             a.set_ylabel("Power")
             a.yaxis.set_label_coords(-0.56, 0.5)
             a.text(-0.43, 0.5, "(%ΔF/F)²/Hz", transform=a.transAxes, rotation=90, ha="center",
                    va="center", fontsize=6)
+            b.set_ylabel("Q4 / Q1")
+            b.yaxis.set_label_coords(-0.56, 0.5)
         if j == 1:
-            a.set_xlabel("Frequency (Hz)")
+            b.set_xlabel("Frequency (Hz)")
         print(f"  A2 {st}: {int(g['n_sessions'].iloc[0])} sessions, max Q1 {g['P_Q1'][kp].max():.2f}, "
-              f"Q4 {g['P_Q4'][kp].max():.2f}")
+              f"Q4 {g['P_Q4'][kp].max():.2f}; Q4/Q1 {gr['ratio'][kr].min():.2f} to {gr['ratio'][kr].max():.2f}, "
+              f"band {gr['lo'][kr].min():.2f} to {gr['hi'][kr].max():.2f}")
     W, H = fig.get_size_inches() / CM
     for k, (s, c) in enumerate((("Open loop", "k"), ("Q1 (low)", C1), ("Q4 (high)", C4))):
         fig.text(0.15 / W, 1 - (y0 + 0.1 + 0.3 * k) / H, s, color=c, fontsize=6, ha="left", va="top",
@@ -825,7 +850,7 @@ def main():
     clus = pd.read_csv(DATA / "state_spectra_clusters.csv")
     qt = pd.read_csv(DATA / "error_bands_quartiles.csv")
     main_B()
-    main_A2(pd.read_csv(DATA / "state_spectra_q14_curves.csv"))
+    main_A2(pd.read_csv(DATA / "state_spectra_q14_curves.csv"), curves)
     qc = main_C(tr, tests)
     main_D()
     main_E(curves, clus)
