@@ -16,6 +16,14 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-04-b · Loop model stopped; Q1 and Q4 spectra for three states previewed for the space beneath 4A
+commit: this · branch: hub/100-sparse-kernel · issues: research-hub #115, #116 · pc: Pinnacle
+No math change and no paper panel changed. Aditya: "wait just roll back ill do this step by step". The data-learned loop model (L-2026-12-04-a) is stopped before any code: `stats_v2/SPEC.md` and the repo are unchanged, and the check 1 log entry stays as the record. Then: "beneath 4A we should put the freq spectum of all the condition except high initial dev, we should bin the trials into Q1 and Q4 and present two spectrums one for each for three conditions motion(high and low), rel 1-4hz(high and low) and abs 1-4hz (high and low)".
+**Ran:** `paper/images/figure4/preview_2026-12-04/q14_spectra_dump3.py` (the 12-03 dump with rel 1-4 Hz added; it saves the `quartile_spectra()` output of `stats_v2/state_spectra_tests.py`: same sessions, onsets, 0-3 s residual spectra, pooled OL+CL quartile cut points per session, >= 3 trials per quartile) and `q14_preview3.py` (session geometric means, locked [-2,+3) s state window, linear 0-10 Hz and linear power as in 4D). Both gitignored; preview `preview_Q1Q4_three_states.png`.
+**Found:** sessions per panel: motion 11 (OL and CL); rel 1-4 Hz 15 and 15; abs 1-4 Hz 14 (OL) and 15 (CL). Largest value of the geometric-mean curve, (%ΔF/F)²/Hz, Q1 then Q4: OL motion 4.75, 10.41; OL rel 7.71, 7.63; OL abs 8.04, 11.01; CL motion 0.96, 1.26; CL rel 1.60, 1.47; CL abs 1.16, 2.15. In OL, high motion and high absolute 1-4 Hz add power below 1 Hz. Rel 1-4 Hz Q1 and Q4 overlap in OL. In CL the low-frequency excess of high-motion trials is gone, the one of high absolute 1-4 Hz trials is smaller, and a bump near 4 Hz shows in at least one quartile of every state. For rel and abs 1-4 Hz the locked state window overlaps the 0-3 s spectrum, as the 4E script notes.
+**State:** waiting on Aditya: OL, CL or both beneath 4A; locked or laser-off state window.
+**Resume:** after his answers, add the panel to `stats_v2/fig4_paper_panels.py` (from `state_spectra_tests.quartile_spectra`), rebuild with `paper-writing/fig4_jn_build.py`, run `sls_audit_pdf`.
+
 ### L-2026-12-04-a · Data-learned loop model, check 1: the Methods PI reproduces the rig's logged command in 7 of 15 sessions
 commit: this · branch: hub/100-sparse-kernel · issues: research-hub #116, #120 · pc: Pinnacle
 Math approved by Aditya 2026-12-04: "Approve" (the data-learned loop model posted in chat 12-03). Only check 1 ran. No model code was written: Aditya's next message (Fig 4 notes) closed the method gate, and check 1 changes three parts of the approved model, which go back to him.
