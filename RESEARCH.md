@@ -16,6 +16,14 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-04-d · OL Q1/Q4 spectra as colour strips: preview only
+commit: this · branch: hub/100-sparse-kernel · issues: research-hub #115 · pc: Pinnacle
+No math change and no paper panel changed. Aditya: "why dont we instead use a line(more of a rectangle really) along xaxis with color denoting the freq intensity, also how do we amplify the differnece between these?"
+**Ran:** `paper/images/figure4/preview_2026-12-04/q14_strips_preview.py` (gitignored) on `state_spectra_q14_curves.csv` (locked window, OL, the data of the panel beneath 4A). Three versions with 4A's tile x: (a) linear colour, (b) log10 colour, (c) log10 colour plus a strip of log2(Q4/Q1) on a diverging scale. Colour maps viridis and RdBu_r.
+**Found:** power across the three states and both quartiles spans 0.0035 to 11.01 (%ΔF/F)²/Hz over 0-10 Hz. log2(Q4/Q1) spans -1.46 to 2.43. So the Q1/Q4 difference is small next to the range across frequency, and in (a) and (b) the Q1 and Q4 strips look alike. The ratio strip in (c) shows it: motion Q4 above Q1 below about 1 Hz and below Q1 from about 1 to 9 Hz; rel 1-4 Hz Q4 above Q1 at about 1-4 Hz; abs 1-4 Hz Q4 above Q1 at all frequencies, most at 1-4 Hz. The ratio strip is the OL curve of 4E drawn as colour.
+**State:** waiting on Aditya to pick a version. Dividing each spectrum by its own total is ruled out by the locked "absolute power only" decision.
+**Resume:** draw the chosen version in `stats_v2/fig4_paper_panels.py` `main_A2`, with the lab's diverging map if a ratio strip is used, rebuild Figure 4, run `sls_audit_pdf`.
+
 ### L-2026-12-04-c · OL Q1 and Q4 spectra added beneath 4A; JN Figure 4 rebuilt
 commit: this · branch: hub/100-sparse-kernel · issues: research-hub #115, #92 · pc: Pinnacle
 Display only, no math change: the Q1 and Q4 spectra are the denominator and numerator of 4E's approved Q4/Q1 ratio (state_spectra_tests.py, math approved 2026-11-13). Aditya: "beneath 4A we should put the freq spectum of all the condition except high initial dev, we should bin the trials into Q1 and Q4 and present two spectrums one for each for three conditions motion(high and low), rel 1-4hz(high and low) and abs 1-4hz (high and low)", then "OL trials, the comparision should be used for 4E,D".
