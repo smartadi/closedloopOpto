@@ -16,6 +16,14 @@ Two mice: AL_0033 (9 sessions), AL_0039 (4 sessions) = 13 controller sessions, J
 
 ## Change Log
 
+### L-2026-12-04-g · CL/OL by quartile for 4E: method block posted, quartile membership counted
+commit: this · branch: hub/100-sparse-kernel · issues: research-hub #117, #115 · pc: Pinnacle
+No math change, nothing coded. Aditya: "Yes, write the method" (CL over OL within Q1 and Q4 for 4E, his 12-02 note). Method decision block posted in chat, waiting for his approval.
+**Ran:** `paper/images/figure4/preview_2026-12-04/q14_membership.py` (gitignored; output `q14_membership.csv` beside it). Counts only: OL and CL trials per state quartile with the rule of `state_spectra_tests.quartile_spectra` (cut points on OL+CL pooled per session), both state windows, motion, rel 1-4 Hz, abs 1-4 Hz.
+**Found:** CL share of the trials (all trials 0.510, motion sessions 0.515). Locked [-2,+3) s: abs 1-4 Hz Q1 0.438, Q4 0.565, Q4 share above Q1 share in 13 of 15 sessions; motion Q1 0.530, Q4 0.480, 4 of 11; rel 1-4 Hz Q1 0.474, Q4 0.498, 6 of 15. Laser off [-5,0) s: abs Q1 0.502, Q4 0.505, 6 of 15; motion 0.510, 0.534, 6 of 11; rel 0.555, 0.522, 4 of 15. So in the locked window the loop moves CL trials into the abs 1-4 Hz Q4 (it raises 1-4 Hz power inside the window), and motion and relative power show no such shift. Sessions with all four cells (OL and CL, Q1 and Q4) at 3 or more trials: locked 11 / 15 / 14 (motion / rel / abs), laser off 11 / 15 / 15. Also: the approved test 2 of `state_spectra_tests.py` (CL vs OL, 2026-11-13) equals ln(R_Q4 / R_Q1) of band-mean CL/OL ratios, so the band answer exists already. Locked, from `state_spectra_tests.csv`: motion 0.5-1 Hz 0.578 (t CI 0.349-0.957, p 0.036, 9 of 11 sessions), 1-3 Hz 0.841, 3-6 Hz 1.01; abs 0.895, 0.923, 1.31. Laser off motion 0.5-1 Hz 0.917 (p 0.69).
+**State:** block posted; nothing computed for the new curves.
+**Resume:** on approval, add R_sQ(f) = P_CL,sQ(f) / P_OL,sQ(f) to `stats_v2/state_spectra_tests.py` (new CSV, existing outputs byte-identical), redraw 4E in `fig4_paper_panels.py`, move E's Q4/Q1 curves to the supplement, rebuild Figure 4, audit.
+
 ### L-2026-12-04-f · Q4/Q1 row added to the panel beneath 4A
 commit: this · branch: hub/100-sparse-kernel · issues: research-hub #115, #92 · pc: Pinnacle
 Display only, no math change. Aditya: "add q4 over q1 spectra too".
