@@ -47,7 +47,7 @@ SRC = {
     'B': IMG / 'paper_py' / 'f4B_unique.pdf',
     'C': IMG / 'paper_py' / 'f4C_quartiles.pdf',
     'D': IMG / 'paper_py' / 'f4D_sensitivity.pdf',
-    'E': IMG / 'paper_py' / 'f4E_state_spectra.pdf',
+    'E': IMG / 'paper_py' / 'f4E_clol_quartiles.pdf',   # CL/OL within Q1, Q4 since 2026-12-04
     'F': IMG / 'f4_kernel_map.pdf',
     'G': IMG / 'f4_agl.pdf',
     'H': PAN / 'f4_cl_reject_RR.pdf',

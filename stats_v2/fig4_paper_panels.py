@@ -15,11 +15,11 @@ Figure 4B  unique R^2 of initial deviation, motion and absolute 1-4 Hz, one mode
 Figure 4C  quartile tiles for initial deviation, motion and absolute 1-4 Hz (session-level display of
            f4_row2_quartiles.m; stars from tests.csv).
 Figure 4D  CL/OL residual power (sensitivity_curve.csv), as sensitivity_cert.panel.
-Figure 4E  Q4/Q1 power by state, locked window, curves only. Back as 4E at Aditya's request
-           2026-11-18 ("bring back q4/q1 it made sense", L-2026-11-18-d). The CL vs OL cluster test
-           across frequency (state_spectra_clusters.csv; approved 2026-11-18, L-2026-11-18-b; no
-           cluster significant) is printed, not drawn: bars dropped 2026-11-19 ("Drop the bars",
-           L-2026-11-19-a).
+Figure 4E  CL/OL residual power within Q1 and within Q4 of motion, relative and absolute 1-4 Hz power,
+           locked window (state_spectra_clol_q_curves.csv; math approved by Aditya 2026-12-04,
+           "Approve", L-2026-12-04-h). Until 2026-12-04 4E was Q4/Q1 power by state (L-2026-11-18-d),
+           now supplementary D; its CL vs OL cluster test (state_spectra_clusters.csv, L-2026-11-18-b,
+           no cluster significant) is printed with it, not drawn ("Drop the bars", L-2026-11-19-a).
 Layout 2026-11-19 (L-2026-11-19-b, display only): JN rows are A+B, D+C+E, F+G+H, so D, C and E are
            4.5, 7.7 and 4.6 cm wide with one height and axes box (ROW2_*); B uses the A/C state names;
            E shows motion before absolute 1-4 Hz, as C; D names its curves on the plot.
@@ -27,7 +27,7 @@ Supp error bands  the 4C error split by frequency (< 1, 1-4, > 4 Hz), stacked pe
                   CL (error_bands.py, approved 2026-11-18, L-2026-11-18-c; 4E for a while that day), with
                   the state over [-2,+3) s (f4S_error_bands) and laser off (f4S_error_bands_laseroff).
 Supp states       A relative 1-4 Hz quartile tile, B state-window check, C band grid,
-                  D Q4/Q1 spectra (laser off; relative power).
+                  D Q4/Q1 spectra (both windows, three states), E CL/OL within Q1 and Q4 (both windows).
 Supp sensitivity  A residual spectra, B 1 Hz bands with the pre-stimulus null, C band ratios per
                   session, D example trials, E variance budget and costs.
 
@@ -470,28 +470,66 @@ def main_A2(q14, curves):
     save(fig, "f4A2_q14_spectra")
 
 
-def main_E(curves, clus):
-    """Curves only: the cluster bars were dropped at Aditya's request 2026-11-19 ("Drop the bars",
-    L-2026-11-19-a). The cluster test is still run and printed here for the record."""
-    # 4.6 cm wide, motion before absolute 1-4 Hz as in 4C (2026-11-19, layout only)
+E_Q1, E_Q4 = "#8c8c8c", "#000000"   # CL/OL within Q1 (grey) and Q4 (black); CL/OL is black in 4D
+E_STATES = (("motion", "motion"), ("rel14", "rel_delta"), ("abs14", "abs_delta"))
+
+
+def clol_tile(a, clol, window, key, title, tcol, ylabel=True):
+    """CL/OL residual power within Q1 and within Q4 of one state (state_spectra_tests.py,
+    state_spectra_clol_q_curves.csv; math approved by Aditya 2026-12-04, RESEARCH L-2026-12-04-h):
+    session geometric mean with its session-bootstrap 95% band. Linear 0-10 Hz from the first bin above
+    0 Hz and a log ratio axis, as the bottom of 4D."""
+    d = clol[(clol["window"] == window) & (clol["state"] == key)]
+    a.axhline(1, color="0.5", lw=0.75, ls="--", zorder=1)
+    for qn, col, al, z in (("Q1", E_Q1, 0.30, 2), ("Q4", E_Q4, 0.18, 3)):
+        g = d[d["quartile"] == qn].sort_values("freq")
+        f = g["freq"].to_numpy()
+        k = (f > 0) & (f <= 10)
+        a.fill_between(f[k], g["lo"].to_numpy()[k], g["hi"].to_numpy()[k], color=col, alpha=al, lw=0, zorder=z)
+        a.plot(f[k], g["ratio"].to_numpy()[k], color=col, lw=1.0, zorder=z + 2)
+    a.set_xlim(0, 10)
+    a.set_xticks([0, 4, 8])   # 0, 5, 10 ran "10" into the next tile's "0" at 1.05 cm tiles
+    a.set_yscale("log")
+    a.set_ylim(0.05, 8)
+    a.set_yticks([0.1, 0.3, 1, 3])
+    a.set_yticklabels(["0.1", "0.3", "1", "3"])
+    a.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    a.set_title(title, color=tcol, linespacing=0.95, pad=1.5)
+    if ylabel:
+        a.set_ylabel("CL / OL")
+    else:
+        a.set_yticklabels([])
+    return int(d["n_sessions"].iloc[0])
+
+
+def clol_key(a):
+    a.text(0.97, 0.13, "Q1", color=E_Q1, transform=a.transAxes, fontweight="bold", ha="right", va="bottom")
+    a.text(0.97, 0.03, "Q4", color=E_Q4, transform=a.transAxes, fontweight="bold", ha="right", va="bottom")
+
+
+def main_E(clol):
+    """4E since 2026-12-04 (hub #117; Aditya's note "effectiveness of CL over OL on Q1 and Q4"; math approved
+    2026-12-04, "Approve", RESEARCH L-2026-12-04-h): CL/OL residual power within the lowest (Q1) and highest
+    (Q4) quartile of motion, relative and absolute 1-4 Hz power, locked [-2,+3) s state window. The earlier
+    4E, Q4/Q1 within OL and within CL (L-2026-11-18-d), is in the supplement (f4S_states D). Same 4.6 cm slot
+    and row-2 axes band; three 1.05 cm tiles with two-line state names."""
     fig = plt.figure(figsize=(4.6 * CM, ROW2_H * CM))
-    x0, w, step = 1.0, 1.6, 1.9
-    a1 = axes_cm(fig, x0, ROW2_Y, w, ROW2_AH)
-    a2 = axes_cm(fig, x0 + step, ROW2_Y, w, ROW2_AH)
-    n1 = ratio_tile(a1, curves, None, LOCKED, "motion", STATE_LAB["motion"], STATE_COL["motion"])
-    n2 = ratio_tile(a2, curves, None, LOCKED, "abs14", STATE_LAB["abs_delta"], STATE_COL["abs_delta"],
-                    ylabel=False)
-    for _, r in clus[(clus["window"] == LOCKED) & (clus["cluster"] > 0)].iterrows():
-        print(f"  E (not drawn) {r['state']:6s} cluster {r['f_lo']:.2f}-{r['f_hi']:.2f} Hz {r['sign']} "
-              f"CL/OL {r['cl_ol']:.2f} p {r['p']:.3f} Holm {r['p_holm']:.3f}")
-    a2.set_yticklabels([])
-    a1.set_xlabel("")
-    a2.set_xlabel("")
-    xlabel_cm(fig, x0 + (step + w) / 2, "Frequency (Hz)")
-    a1.text(0.96, 0.97, "OL", color=OL, transform=a1.transAxes, fontweight="bold", ha="right", va="top")
-    a1.text(0.96, 0.86, "CL", color=CL, transform=a1.transAxes, fontweight="bold", ha="right", va="top")
-    save(fig, "f4E_state_spectra")
-    print(f"  sessions: motion {n1}, abs {n2}")
+    x0, w, step = 1.0, 1.05, 1.17
+    ns = {}
+    for j, (key, sk) in enumerate(E_STATES):
+        a = axes_cm(fig, x0 + j * step, ROW2_Y, w, ROW2_AH)
+        ns[key] = clol_tile(a, clol, LOCKED, key, STATE_LAB_2[sk], STATE_COL[sk], ylabel=(j == 0))
+        if j == 0:
+            clol_key(a)
+    xlabel_cm(fig, x0 + (2 * step + w) / 2, "Frequency (Hz)")
+    save(fig, "f4E_clol_quartiles")
+    for key, n in ns.items():
+        d = clol[(clol["window"] == LOCKED) & (clol["state"] == key) & (clol["freq"] > 0) & (clol["freq"] <= 10)]
+        for qn in ("Q1", "Q4"):
+            g = d[d["quartile"] == qn]
+            i = g["ratio"].idxmax()
+            print(f"  E {key:6s} {qn} ({n} sessions): CL/OL {g['ratio'].min():.2f} to {g['ratio'].max():.2f} "
+                  f"(largest at {g.loc[i, 'freq']:.2f} Hz)")
 
 
 BAND_COL = {"slow": "#d0d0d0", "1-4 Hz": "#8c8c8c", "fast": "#3a3a3a"}
@@ -544,8 +582,9 @@ def supp_error_bands(qt, window=LOCKED, name="f4S_error_bands"):
 
 
 # ------------------------------------------------------------------------------ supp: states
-def supp_states(tr, tests, curves, sst):
-    fig = plt.figure(figsize=(W_DOUBLE * CM, 17.0 * CM))
+def supp_states(tr, tests, curves, sst, clus, clol):
+    SH = 20.9   # cm; 17.0 until D and E grew to two rows (2026-12-04)
+    fig = plt.figure(figsize=(W_DOUBLE * CM, SH * CM))
     # A: relative 1-4 Hz quartile tile
     letter(fig, 0.0, 0.1, "A")
     aA = axes_cm(fig, 1.2, 0.75, 3.6, 4.2)
@@ -593,7 +632,7 @@ def supp_states(tr, tests, curves, sst):
             for i, st in enumerate(states):
                 a.text(-0.9, -(i * 5 + 1.5), STATE_LAB[st], color=STATE_COL[st], transform=a.get_yaxis_transform(),
                        rotation=90, ha="center", va="center", fontsize=7, fontweight="bold")
-    fig.text((x0 + 3 * wB + 0.7) / W_DOUBLE, 1 - 5.7 / 17.0, "p, session t-test (uncorrected)", ha="right",
+    fig.text((x0 + 3 * wB + 0.7) / W_DOUBLE, 1 - 5.7 / SH, "p, session t-test (uncorrected)", ha="right",
              fontsize=6, color="0.3")
 
     # C: band grid
@@ -625,21 +664,43 @@ def supp_states(tr, tests, curves, sst):
                 a.set_ylabel(STATE_LAB[st].replace("1–4 Hz", "power"), color=STATE_COL[st])
     hl = [Line2D([], [], color="0.3", marker="o", ms=2.5, lw=0.75, label="[−2,+3) s, locked"),
           Line2D([], [], color="0.3", marker="o", ms=2.5, mfc="white", ls="--", lw=0.75, label="[−5,0) s, laser off")]
-    fig.legend(handles=hl, loc="upper right", bbox_to_anchor=(1 - 0.2 / W_DOUBLE, 1 - 6.05 / 17.0), ncol=2,
+    fig.legend(handles=hl, loc="upper right", bbox_to_anchor=(1 - 0.2 / W_DOUBLE, 1 - 6.05 / SH), ncol=2,
                handlelength=2.0, columnspacing=1.0)
 
-    # D: Q4/Q1 spectra, laser off, and relative power
+    # D: Q4/Q1 spectra within OL and within CL, both state windows, three states. The locked motion and
+    # absolute tiles were Figure 4E until 2026-12-04 (L-2026-12-04-h); the cluster test of that 4E is printed.
     letter(fig, 0.0, 12.65, "D")
-    tiles = [(LASEROFF, "motion", "Motion, laser off", STATE_COL["motion"]),
-             (LASEROFF, "abs14", "Abs 1–4 Hz, laser off", STATE_COL["abs_delta"]),
-             (LOCKED, "rel14", "Rel 1–4 Hz, locked", STATE_COL["rel_delta"]),
-             (LASEROFF, "rel14", "Rel 1–4 Hz, laser off", STATE_COL["rel_delta"])]
-    for j, (w, key, ttl, tc) in enumerate(tiles):
-        a = axes_cm(fig, 1.2 + j * 4.1, 13.3, 3.45, 2.8)
-        ratio_tile(a, curves, sst if key != "rel14" else None, w, key, ttl, tc, ylabel=(j == 0), ylim=(0.2, 8))
-        a.set_xlabel("Frequency (Hz)")
-        if j:
-            a.set_yticklabels([])
+    for _, r in clus[(clus["window"] == LOCKED) & (clus["cluster"] > 0)].iterrows():
+        print(f"  S D (not drawn) {r['state']:6s} cluster {r['f_lo']:.2f}-{r['f_hi']:.2f} Hz {r['sign']} "
+              f"CL/OL {r['cl_ol']:.2f} p {r['p']:.3f} Holm {r['p_holm']:.3f}")
+    WL = {LOCKED: "locked", LASEROFF: "laser off"}
+    for i, w in enumerate((LOCKED, LASEROFF)):
+        y = 13.3 + i * 3.85
+        for j, (key, sk) in enumerate(E_STATES):
+            a = axes_cm(fig, 1.2 + j * 3.95, y, 3.3, 2.8)
+            ratio_tile(a, curves, sst if key != "rel14" else None, w, key, f"{STATE_LAB[sk]}, {WL[w]}",
+                       STATE_COL[sk], ylabel=(j == 0), ylim=(0.2, 30))   # 30: stars clear the locked abs CL band (10.4)
+            a.set_xlabel("Frequency (Hz)" if i else "")
+            if j:
+                a.set_yticklabels([])
+            if i == 0 and j == 0:
+                a.text(0.04, 0.03, "OL", color=OL, transform=a.transAxes, fontweight="bold", ha="left", va="bottom")
+                a.text(0.20, 0.03, "CL", color=CL, transform=a.transAxes, fontweight="bold", ha="left", va="bottom")
+    # E: CL/OL within Q1 and Q4 (4E's quantity) in both windows; laser off is the check on the locked
+    # absolute tile, where the loop moves CL trials into Q4 (L-2026-12-04-g)
+    letter(fig, 12.6, 12.65, "E")
+    for i, w in enumerate((LOCKED, LASEROFF)):
+        y = 13.3 + i * 3.85
+        for j, (key, sk) in enumerate(E_STATES):
+            a = axes_cm(fig, 13.75 + j * 1.17, y, 1.05, 2.8)
+            clol_tile(a, clol, w, key, STATE_LAB_2[sk], STATE_COL[sk], ylabel=(j == 0))
+            if j == 0:
+                a.text(-0.95, 0.5, WL[w].capitalize(), transform=a.transAxes, rotation=90, ha="center",
+                       va="center", fontsize=6, color="0.3")
+                if i == 0:
+                    clol_key(a)
+            if i and j == 1:
+                a.set_xlabel("Frequency (Hz)")
     save(fig, "f4S_states")
 
 
@@ -852,11 +913,12 @@ def main():
     main_B()
     main_A2(pd.read_csv(DATA / "state_spectra_q14_curves.csv"), curves)
     qc = main_C(tr, tests)
+    clol = pd.read_csv(DATA / "state_spectra_clol_q_curves.csv")
     main_D()
-    main_E(curves, clus)
+    main_E(clol)
     supp_error_bands(qt)
     supp_error_bands(qt, LASEROFF, "f4S_error_bands_laseroff")
-    supp_states(tr, tests, curves, sst)
+    supp_states(tr, tests, curves, sst, clus, clol)
     # check: the Python quartile means against the MATLAB f4_row2_quartiles.m run
     for st, (m, n) in qc.items():
         print(f"  check {st:9s} ({n} sessions): OL {np.round(m[0], 2)}, CL {np.round(m[1], 2)}")

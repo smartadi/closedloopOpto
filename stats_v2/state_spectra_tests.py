@@ -17,11 +17,23 @@ that evening). For session s, condition c (OL, CL), state k and band b:
 Relative 1-4 Hz power (1-4 Hz / 0.4-10 Hz, approved 2026-11-13 "Yes keep this") gets curves only,
 for the supplement; it is not in the test family.
 
+CL/OL within a quartile (Fig 4E from 2026-12-04, hub #117). Math approved by Aditya 2026-12-04:
+"Approve" (method block posted in chat that day; RESEARCH L-2026-12-04-g and -h). Same P_Q(f) as above:
+
+    R_sQ(f)  = P_CL,sQ(f) / P_OL,sQ(f),  Q in {Q1, Q4}, over the sessions whose four cells (OL Q1, OL Q4,
+               CL Q1, CL Q4) all have >= 3 trials (the same sessions for Q1 and Q4)
+    G_Q(f)   = exp( mean_s ln R_sQ(f) ),  band = 2.5th and 97.5th percentiles of G_Q over 5000 session
+               resamples (own generator, so the outputs above stay byte-identical)
+    No new test. Test 2 above is ln(R_Q4 / R_Q1) of the band-mean ratios (asserted in main()).
+    Both state windows: the locked window for the paper panel, laser off as the check (in the locked
+    window the loop moves CL trials into the absolute 1-4 Hz Q4, L-2026-12-04-g).
+
 Run from the project root:
     stats_v2/.venv/Scripts/python.exe -I stats_v2/state_spectra_tests.py
 OUT  data/stats_v2/corrected/state_spectra_tests.csv   (one row per state x window x band x test)
      data/stats_v2/corrected/state_spectra_curves.csv  (per-frequency group ratio and 95% band)
      data/stats_v2/corrected/state_spectra_q14_curves.csv  (group Q1 and Q4 spectra, 2026-12-04)
+     data/stats_v2/corrected/state_spectra_clol_q_curves.csv  (CL/OL within Q1 and Q4, 2026-12-04)
 """
 import sys
 from pathlib import Path
@@ -44,6 +56,7 @@ TESTED = ("motion", "abs14")
 CURVES = ("motion", "abs14", "rel14")
 N_BOOT = 5000
 RNG = np.random.default_rng(20261110)
+RNG_CLOL = np.random.default_rng(20261204)   # CL/OL within quartile only; RNG's draws are unchanged
 
 
 def state_val(s, st, o, rng):
@@ -78,17 +91,30 @@ def band_log_ratio(P1, P4, f0, f1):
     return float(np.log(P4[k].mean() / P1[k].mean()))
 
 
+def clol_quartile(per):
+    """CL/OL within Q1 and Q4 (docstring, 2026-12-04). per: [(mouse, quartile_spectra(...))].
+    Returns (lnR1, lnR4) as sessions x frequencies, over the sessions with all four cells."""
+    both = [q for _, q in per if q["OL"] is not None and q["CL"] is not None]
+    lnR1 = np.array([np.log(q["CL"][0]) - np.log(q["OL"][0]) for q in both])
+    lnR4 = np.array([np.log(q["CL"][1]) - np.log(q["OL"][1]) for q in both])
+    return lnR1, lnR4, both
+
+
 def main():
     # check: identical quartile spectra give y = 0
     P = np.linspace(1, 2, len(FREQ))
     assert abs(band_log_ratio(P, P, 0.5, 1.0)) < 1e-12
+    # check: identical OL and CL spectra give R = 1 in both quartiles
+    same = {"OL": (P, 2 * P, 5, 5), "CL": (P, 2 * P, 5, 5)}
+    r1, r4, _ = clol_quartile([("m", same)])
+    assert np.all(np.abs(r1) < 1e-12) and np.all(np.abs(r4) < 1e-12)
 
     oc = pd.read_csv(OUT.parent / "onsets_corrected.csv")
     onsets = {k: g["onset_frame"].to_numpy() - 1 for k, g in oc.groupby("session")}
     sess = [loader.load_session(sid, onset_frames=onsets.get(sid)) for sid in loader.SESSION_IDS]
     spectra = [condition_spectra(s) for s in sess]
 
-    test_rows, curve_rows, q14_rows = [], [], []
+    test_rows, curve_rows, q14_rows, clol_rows = [], [], [], []
     for wname, rng in WINDOWS.items():
         fam = []
         for st in CURVES:
@@ -117,6 +143,29 @@ def main():
                                      "P_Q1": p1, "P_Q4": p4, "n_sessions": n})
                 nmin = min(min(q[c][2], q[c][3]) for _, q in per if q[c] is not None)
                 print(f"{wname:20s} {st:7s} {c}: {n} sessions, fewest trials in Q1 or Q4 = {nmin}")
+            # CL/OL within Q1 and within Q4 (4E from 2026-12-04; math in the docstring)
+            lnR1, lnR4, both = clol_quartile(per)
+            nb = len(both)
+            # check: swapping OL and CL gives 1/R
+            sw = [(mo, {"OL": q["CL"], "CL": q["OL"]}) for mo, q in per]
+            s1, s4, _ = clol_quartile(sw)
+            assert np.allclose(s1, -lnR1) and np.allclose(s4, -lnR4)
+            # check: ln(R_Q4 / R_Q1) of band means equals test 2 (y_CL - y_OL), session by session
+            for f0, f1 in BANDS.values():
+                k = (FREQ >= f0) & (FREQ < f1)
+                d_reg = np.array([np.log(q["CL"][1][k].mean() / q["OL"][1][k].mean())
+                                  - np.log(q["CL"][0][k].mean() / q["OL"][0][k].mean()) for q in both])
+                d_t2 = np.array([band_log_ratio(q["CL"][0], q["CL"][1], f0, f1)
+                                 - band_log_ratio(q["OL"][0], q["OL"][1], f0, f1) for q in both])
+                assert np.max(np.abs(d_reg - d_t2)) < 1e-12, (wname, st, f0)
+            idx = RNG_CLOL.integers(0, nb, (N_BOOT, nb))
+            for qname, L in (("Q1", lnR1), ("Q4", lnR4)):
+                boot = np.array([L[i].mean(axis=0) for i in idx])
+                lo, hi = np.percentile(boot, [2.5, 97.5], axis=0)
+                for f, a, b, d in zip(FREQ, L.mean(axis=0), lo, hi):
+                    clol_rows.append({"window": wname, "state": st, "quartile": qname, "freq": f,
+                                      "ratio": np.exp(a), "lo": np.exp(b), "hi": np.exp(d), "n_sessions": nb})
+            print(f"{wname:20s} {st:7s} CL/OL within Q1 and Q4: {nb} sessions")
             if st not in TESTED:
                 continue
             for bname, (f0, f1) in BANDS.items():
@@ -139,6 +188,7 @@ def main():
     tdf.to_csv(OUT / "state_spectra_tests.csv", index=False)
     pd.DataFrame(curve_rows).to_csv(OUT / "state_spectra_curves.csv", index=False)
     pd.DataFrame(q14_rows).to_csv(OUT / "state_spectra_q14_curves.csv", index=False)
+    pd.DataFrame(clol_rows).to_csv(OUT / "state_spectra_clol_q_curves.csv", index=False)
     with pd.option_context("display.width", 200, "display.max_rows", 100):
         show = tdf[["window", "state", "band", "test", "ratio", "ci_lo", "ci_hi", "p", "p_holm", "k", "n"]]
         print(show.to_string(index=False, float_format=lambda x: f"{x:.3g}"))
